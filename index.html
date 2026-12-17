@@ -164,6 +164,21 @@
   .work span { color: var(--sec); }
   .learned { margin: 48px 0 0; font-family: var(--serif); font-size: clamp(24px, 2.8vw, 32px); line-height: 1.3; letter-spacing: -.01em; max-width: 26em; }
 
+  /* Kanäle: Balken wie ein Overlay-Ranking, Länge relativ zum größten Kanal (--s) */
+  .chs { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .chs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .chs .nm { font-weight: 500; }
+  .chs .v { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums lining-nums; text-align: right; }
+  .chs .bar { grid-column: 1 / -1; height: 10px; margin-top: 10px; border-radius: 2px; background: var(--raised); overflow: hidden; }
+  .chs .fill { display: block; height: 100%; background: var(--mut); transform: scaleX(var(--s)); transform-origin: left; }
+  .chs li:nth-child(1) .fill { background: var(--acc); }
+  .chs li:nth-child(2) .fill { background: var(--sec); }
+  .chs li:nth-child(4) .fill { background: color-mix(in srgb, var(--mut) 78%, var(--bg)); }
+  .chs li:nth-child(5) .fill { background: color-mix(in srgb, var(--mut) 60%, var(--bg)); }
+  .js .chs .fill { transform: scaleX(0); transition: transform 1.4s var(--ease) var(--d, 0ms); }
+  .js .chs li.in .fill { transform: scaleX(var(--s)); }
+  .chs-sum { margin: 24px 0 0; font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; letter-spacing: -.01em; }
+
   /* Arnold */
   .arnold-grid { display: grid; gap: 48px; }
   @media (min-width: 900px) { .arnold-grid { grid-template-columns: 1fr minmax(260px, 340px); gap: 96px; align-items: start; } }
@@ -254,8 +269,8 @@
       <div class="split">
         <div>
           <h2 id="h-creator" data-rv>Ich weiß, wie sich ein voller Chat anfühlt.</h2>
-          <p class="lead" data-rv>Bevor ich Kanäle für andere betreut habe, habe ich selbst gestreamt, auf meinem eigenen Twitch-Kanal.</p>
-          <p class="body" data-rv>Danach habe ich für andere Creator gearbeitet, deren YouTube-Kanäle rund 200.000 bis über 900.000 Abonnenten haben.</p>
+          <p class="lead" data-rv>Ich habe selbst gestreamt, auf meinem eigenen Twitch-Kanal.</p>
+          <p class="body" data-rv>Als Streamer und danach für Creator mit großen YouTube-Kanälen habe ich Streams und Uploads geplant, Titel getestet und nach einer Woche geschaut, wie die Views laufen.</p>
         </div>
         <dl class="count" aria-label="Mein Twitch-Kanal in Zahlen">
           <div data-rv><dt>Live-Zuschauer im Peak</dt><dd>über <span class="n" data-end="2000">2.000</span></dd></div>
@@ -266,12 +281,32 @@
 
       <ul class="work" aria-label="Was ich für Creator gemacht habe">
         <li data-rv><b>Streaming Support und Stream-Planung</b><span>für diese Creator, dazu die Betreuung ihrer Kanäle</span></li>
-        <li data-rv><b>Kanalanalysen und Titeloptimierung</b><span>für YouTube</span></li>
+        <li data-rv><b>Titel testen und Views verfolgen</b><span>für YouTube-Uploads</span></li>
         <li data-rv><b>Sponsoring mit HOLY</b><span>eine Partnerschaft, die ich in meinen Livestreams umgesetzt habe</span></li>
         <li data-rv><b>SK Gaming</b><span>hat mich als Creator unterstützt</span></li>
       </ul>
 
-      <p class="learned" data-rv>Am meisten habe ich dabei gelernt, welcher Content bei Menschen ankommt und woran man das in den Zahlen sieht.</p>
+      <p class="learned" data-rv>Am meisten habe ich dabei gelernt, welcher Content bei Menschen ankommt und woran man das an den Views sieht.</p>
+    </div>
+  </section>
+
+  <section id="kanaele" aria-labelledby="h-kanaele">
+    <div class="wrap split">
+      <div>
+        <h2 id="h-kanaele" data-rv>Kanäle, die ich betreut habe</h2>
+        <p class="body" data-rv>Streaming Support und Kanalbetreuung. Die Zahlen zeigen die heutige Größe der Kanäle.</p>
+      </div>
+      <div>
+        <p class="meta" id="chs-label" data-rv>Abonnenten heute, gerundet</p>
+        <ol class="chs" aria-labelledby="chs-label">
+          <li data-rv style="--s:1"><span class="nm">Ryley (Clash Royale)</span><span class="v" aria-hidden="true"><span class="n" data-end="930000">930.000</span></span><span class="sr">: rund 930.000</span><span class="bar" aria-hidden="true"><span class="fill"></span></span></li>
+          <li data-rv style="--s:.516;--d:80ms"><span class="nm">Mohamed Light</span><span class="v" aria-hidden="true"><span class="n" data-end="480000">480.000</span></span><span class="sr">: rund 480.000</span><span class="bar" aria-hidden="true"><span class="fill"></span></span></li>
+          <li data-rv style="--s:.28;--d:160ms"><span class="nm">mortenroyale ENG</span><span class="v" aria-hidden="true"><span class="n" data-end="260000">260.000</span></span><span class="sr">: rund 260.000</span><span class="bar" aria-hidden="true"><span class="fill"></span></span></li>
+          <li data-rv style="--s:.247;--d:240ms"><span class="nm">Daniel Slump</span><span class="v" aria-hidden="true"><span class="n" data-end="230000">230.000</span></span><span class="sr">: rund 230.000</span><span class="bar" aria-hidden="true"><span class="fill"></span></span></li>
+          <li data-rv style="--s:.199;--d:320ms"><span class="nm">mortenroyale</span><span class="v" aria-hidden="true"><span class="n" data-end="185000">185.000</span></span><span class="sr">: rund 185.000</span><span class="bar" aria-hidden="true"><span class="fill"></span></span></li>
+        </ol>
+        <p class="chs-sum" data-rv>zusammen rund 2 Millionen Abonnenten</p>
+      </div>
     </div>
   </section>
 
