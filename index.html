@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Dennis Larrea Orellana · Social Media, Content &amp; Analytics</title>
+<meta name="description" content="Bewerbung als Working Student Social Media. Creator-Erfahrung auf Twitch und YouTube, Analytics-Blick und Arnold, ein KI-Gym-Coach als Prototyp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Dennis Larrea Orellana · Social Media, Content &amp; Analytics">
+<meta property="og:description" content="Selbst gestreamt, für große YouTube-Creator gearbeitet und mit KI einen Gym-Coach als Prototyp gebaut.">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/arnold_voice.jpg" fetchpriority="high">
+<script>
+  // Bewegung nur, wenn erlaubt und unterstützt; ohne JS bleibt alles sichtbar
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("js");
+</script>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --card: #fdfbf7;
+    --raised: #efe9df;
+    --ink: #1f1b16;
+    --sec: #534b41;
+    --mut: #6b6256;
+    --line: rgba(31, 27, 22, .10);
+    --acc: #b23d0c;
+    --on-ink: #f7f4ee;
+    --shadow: 0 1px 2px rgba(31, 27, 22, .06), 0 24px 48px -16px rgba(31, 27, 22, .22);
+
+    --serif: ui-serif, "New York", "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --w: 1200px;
+    --pad: clamp(20px, 5vw, 48px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141311;
+      --card: #1c1a18;
+      --raised: #262421;
+      --ink: #efe9de;
+      --sec: #bdb5a8;
+      --mut: #9c9488;
+      --line: rgba(239, 233, 222, .10);
+      --acc: #ff8a5b;
+      --on-ink: #141311;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -16px rgba(0, 0, 0, .7);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--acc); color: var(--on-ink); }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { color: var(--acc); }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: var(--w); margin: 0 auto; padding: 0 var(--pad); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .skip {
+    position: absolute; left: 12px; top: 12px; z-index: 10; padding: 10px 16px; border-radius: 8px;
+    background: var(--ink); color: var(--on-ink); text-decoration: none; transform: translateY(-160%);
+  }
+  .skip:focus-visible { transform: none; }
+
+  h1, h2, .big { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin: 0 0 24px; max-width: 16em; text-wrap: balance; }
+  .lead { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; color: var(--ink); max-width: 34em; }
+  .body { color: var(--sec); max-width: 36em; }
+  .meta { font: 13px/1.5 var(--mono); color: var(--mut); letter-spacing: 0; }
+
+  /* Buttons */
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px;
+    border-radius: 10px; font-size: 16px; font-weight: 500; text-decoration: none;
+    background: var(--raised); color: var(--ink); border: 1px solid var(--line);
+    transition: transform .12s var(--ease);
+  }
+  .btn:hover { color: var(--ink); background: var(--card); }
+  .btn:active { transform: scale(.97); }
+  .btn.pri { background: var(--ink); color: var(--on-ink); border-color: transparent; }
+  .btn.pri:hover { background: var(--acc); color: var(--on-ink); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* Kopfzeile */
+  .bar { border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; }
+  .bar p { margin: 0; }
+  .bar a { font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: clamp(48px, 8vw, 104px) 0 clamp(64px, 8vw, 112px); }
+  .hero .wrap { display: grid; gap: 56px; align-items: center; }
+  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.05fr 1fr; gap: 48px; } }
+  h1 { font-size: clamp(42px, 7.4vw, 96px); line-height: .98; letter-spacing: -.03em; margin: 0 0 24px; }
+  h1 span { display: block; }
+  .role { font-size: clamp(17px, 1.6vw, 19px); color: var(--sec); margin: 0 0 28px; }
+  .role b { font-weight: 500; color: var(--ink); }
+  .hero .lead { margin-bottom: 36px; }
+
+  /* Der eine reiche Moment: Arnold-Kugel mit drei Telefonen */
+  .stage { position: relative; height: clamp(420px, 62vw, 620px); display: grid; place-items: center; --p: 0; }
+  .orb { position: absolute; top: -2%; width: min(96%, 560px); aspect-ratio: 1; border-radius: 50%; filter: saturate(1.1); }
+  .orb span { position: absolute; inset: 0; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; filter: blur(18px); will-change: transform; }
+  .orb span:nth-child(1) { background: conic-gradient(from 200deg, #ff6b8b, #ff9f0a, #30d158, #007aff, #7d5cff, #ff6b8b); }
+  .orb span:nth-child(2) { inset: 6%; background: radial-gradient(circle, rgba(255,255,255,.55) 0, rgba(255,255,255,.18) 38%, transparent 62%); }
+  .orb span:nth-child(3) { inset: 14%; background: conic-gradient(from 20deg, #ff6b8b, #ff9f0a, #30d158, #007aff, #7d5cff, #ff6b8b); opacity: .35; }
+  .js .orb span:nth-child(1) { animation: spin 60s linear infinite; }
+  .js .orb span:nth-child(2) { animation: spin 80s linear infinite reverse; }
+  .js .orb span:nth-child(3) { animation: spin 70s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-color-scheme: dark) { .orb { opacity: .55; } .orb span { filter: blur(8px); } }
+
+  .phone {
+    position: absolute; width: clamp(150px, 21vw, 260px); height: auto;
+    border-radius: 13% / 6%; box-shadow: var(--shadow); background: #000;
+    transition: transform .9s var(--ease);
+  }
+  .phone.l, .phone.r { width: clamp(130px, 18vw, 220px); }
+  .phone.l { transform: translate(calc(-62% - var(--p) * 18%), calc(6% + var(--p) * 4%)) rotate(calc(-8deg - var(--p) * 4deg)); }
+  .phone.r { transform: translate(calc(62% + var(--p) * 18%), calc(6% + var(--p) * 4%)) rotate(calc(8deg + var(--p) * 4deg)); }
+  .phone.c { z-index: 2; transform: translateY(calc(var(--p) * -4%)); }
+  .js .stage:not(.in) .phone.l, .js .stage:not(.in) .phone.r { transform: translate(0, 4%) rotate(0); }
+  .js .stage.in .phone { transition: none; }
+  .js .stage.settling .phone { transition: transform .9s var(--ease); }
+  .stage-note { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; margin: 0; }
+  .stage-note a { color: var(--mut); }
+  .stage-note a:hover { color: var(--acc); }
+
+  /* Abschnitte */
+  section { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--line); }
+  .split { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: start; } }
+
+  /* Signatur: Zähler wie ein Stream-Overlay, Zahl in Serife, Bezeichnung in Mono */
+  .count { margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .count div { padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .count dt { font: 13px/1.4 var(--mono); color: var(--mut); margin-top: 8px; }
+  .count dd { margin: 0; font-family: var(--serif); font-size: clamp(36px, 4.4vw, 52px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums lining-nums; }
+  .count div:first-child dd { font-size: clamp(52px, 6.4vw, 84px); white-space: nowrap; }
+  .count dd .n { display: inline-block; min-width: 4.6ch; }
+  .count dd::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 16px; background: var(--acc); }
+  .count div { display: flex; flex-direction: column-reverse; }
+
+  .work { list-style: none; margin: 64px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .work li { display: grid; gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 720px) { .work li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+  .work b { font-weight: 500; }
+  .work span { color: var(--sec); }
+  .learned { margin: 48px 0 0; font-family: var(--serif); font-size: clamp(24px, 2.8vw, 32px); line-height: 1.3; letter-spacing: -.01em; max-width: 26em; }
+
+  /* Arnold */
+  .arnold-grid { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .arnold-grid { grid-template-columns: 1fr minmax(260px, 340px); gap: 96px; align-items: start; } }
+  .say { font-family: var(--serif); font-size: clamp(48px, 8vw, 96px); line-height: 1; letter-spacing: -.03em; color: var(--acc); margin: 8px 0 32px; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 40px; }
+  .status li { font: 13px/1 var(--mono); color: var(--sec); padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+  .try { display: grid; gap: 16px; max-width: 34em; }
+  .note { display: flex; gap: 12px; margin: 0; padding: 16px; border-radius: 12px; background: var(--raised); color: var(--sec); font-size: 15px; line-height: 1.5; }
+  .note svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--acc); }
+
+  .reel { margin: 0; }
+  .reel .frame { border-radius: 20px; overflow: hidden; background: var(--raised); box-shadow: var(--shadow); }
+  .reel video { width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--raised); }
+  .reel figcaption { margin-top: 16px; font-size: 14px; color: var(--mut); line-height: 1.5; }
+  .reel figcaption a { color: var(--ink); }
+
+  /* KI und kurz zu mir */
+  .two { display: grid; gap: 56px; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; gap: 80px; } }
+  .two h2 { font-size: clamp(28px, 3.4vw, 40px); }
+
+  /* Schluss */
+  .end h2 { font-size: clamp(40px, 6.4vw, 80px); max-width: 12em; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); }
+  footer p { margin: 0; }
+
+  /* Einblendungen: ein Easing, nur transform und opacity */
+  .js [data-rv] { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
+  .js [data-rv].in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .phone, .btn { transition: none; }
+  }
+
+  @media (max-width: 560px) {
+    .bar .long { display: none; }
+    .stage { height: 440px; }
+    .phone { width: 180px; }
+    .phone.l, .phone.r { width: 150px; }
+    .phone.l { transform: translate(calc(-52% - var(--p) * 10%), 8%) rotate(calc(-7deg - var(--p) * 3deg)); }
+    .phone.r { transform: translate(calc(52% + var(--p) * 10%), 8%) rotate(calc(7deg + var(--p) * 3deg)); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="bar">
+  <div class="wrap">
+    <p class="meta"><span class="long">Bewerbung als </span>Working Student Social Media<span class="long"> · Media Channels Team München</span></p>
+    <a href="mailto:dennislarrea@gmail.com">E-Mail</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-rv><span>Dennis</span> <span>Larrea Orellana</span></h1>
+        <p class="role" data-rv style="--d:80ms"><b>Economics-Student LMU</b> · Social Media, Content &amp; Analytics · München</p>
+        <p class="lead" data-rv style="--d:160ms">Ich habe selbst gestreamt und für große YouTube-Creator gearbeitet. Gerade baue ich mit KI Arnold, einen Gym-Coach, dem man die Sätze einfach ansagt.</p>
+        <ul class="btns" data-rv style="--d:240ms" aria-label="Kontakt">
+          <li><a class="btn pri" href="mailto:dennislarrea@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            dennislarrea@gmail.com</a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/dennislarrea/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (öffnet in neuem Tab)</span></a></li>
+          <li><a class="btn" href="https://www.twitch.tv/dennisrlf_" target="_blank" rel="noopener">Twitch<span class="sr"> (öffnet in neuem Tab)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="stage" data-stage>
+        <div class="orb" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img class="phone l" src="assets/arnold_heute.jpg" width="391" height="845" loading="lazy" decoding="async"
+             alt="Arnold, Screen „Heute“: Wochenstreifen und die Karte für das heutige Pull-Training mit Knopf „Training starten“.">
+        <img class="phone r" src="assets/arnold_training.jpg" width="391" height="845" loading="lazy" decoding="async"
+             alt="Arnold, Screen „Training“: Latzug-Gerät mit Sitzeinstellung, Griffauswahl und Satz 1 mit 60 kg mal 10 Wiederholungen.">
+        <img class="phone c" src="assets/arnold_voice.jpg" width="391" height="845" fetchpriority="high" decoding="async"
+             alt="Arnold nach einer Sprachansage: Satz 1 mit 60 kg mal 10 ist eingetragen, die Pause läuft mit 2:00 Minuten.">
+        <p class="stage-note meta"><a href="#arnold">Arnold · Prototyp mit Beispieldaten</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="creator" aria-labelledby="h-creator">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 id="h-creator" data-rv>Ich weiß, wie sich ein voller Chat anfühlt.</h2>
+          <p class="lead" data-rv>Bevor ich Kanäle für andere betreut habe, habe ich selbst gestreamt, auf meinem eigenen Twitch-Kanal.</p>
+          <p class="body" data-rv>Danach habe ich für andere Creator gearbeitet, deren YouTube-Kanäle rund 200.000 bis über 900.000 Abonnenten haben.</p>
+        </div>
+        <dl class="count" aria-label="Mein Twitch-Kanal in Zahlen">
+          <div data-rv><dt>Live-Zuschauer im Peak</dt><dd>über <span class="n" data-end="2000">2.000</span></dd></div>
+          <div data-rv style="--d:80ms"><dt>Follower auf Twitch</dt><dd>über <span class="n" data-end="5500">5.500</span></dd></div>
+          <div data-rv style="--d:160ms"><dt>Stunden live gestreamt</dt><dd>rund <span class="n" data-end="800">800</span></dd></div>
+        </dl>
+      </div>
+
+      <ul class="work" aria-label="Was ich für Creator gemacht habe">
+        <li data-rv><b>Streaming Support und Stream-Planung</b><span>für diese Creator, dazu die Betreuung ihrer Kanäle</span></li>
+        <li data-rv><b>Kanalanalysen und Titeloptimierung</b><span>für YouTube</span></li>
+        <li data-rv><b>Sponsoring mit HOLY</b><span>eine Partnerschaft, die ich in meinen Livestreams umgesetzt habe</span></li>
+        <li data-rv><b>SK Gaming</b><span>hat mich als Creator unterstützt</span></li>
+      </ul>
+
+      <p class="learned" data-rv>Am meisten habe ich dabei gelernt, welcher Content bei Menschen ankommt und woran man das in den Zahlen sieht.</p>
+    </div>
+  </section>
+
+  <section id="arnold" aria-labelledby="h-arnold">
+    <div class="wrap arnold-grid">
+      <div>
+        <h2 id="h-arnold" data-rv>Arnold, ein KI-Gym-Coach, der zuhört.</h2>
+        <p class="say" data-rv>„60 mal 9“</p>
+        <p class="lead" data-rv>Mehr muss man nicht sagen. Arnold kennt den aktiven Satz und das Gerät im Studio, trägt den Satz ein und startet die Pause.</p>
+        <p class="body" data-rv>Konzept, Design und den klickbaren Prototyp habe ich mit KI gebaut. Die native iPhone-App entsteht gerade mit zwei Freunden.</p>
+        <ul class="status" aria-label="Stand des Projekts" data-rv>
+          <li>Prototyp</li><li>Beispieldaten</li><li>noch nicht im App Store</li><li>noch keine Nutzerzahlen</li>
+        </ul>
+        <div class="try" data-rv>
+          <p style="margin:0"><a class="btn pri" href="assets/prototyp/prototyp.html" target="_blank" rel="noopener">
+            Prototyp ausprobieren
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="sr">(öffnet in neuem Tab)</span></a></p>
+          <p class="note" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>Klickbarer Prototyp mit Beispieldaten. Einzelne Stellen können abweichen oder nicht ganz funktionieren. Am besten auf dem iPhone oder am Desktop öffnen.</span>
+          </p>
+        </div>
+      </div>
+
+      <figure class="reel" data-rv>
+        <div class="frame">
+          <video controls preload="metadata" playsinline width="1080" height="1920" poster="assets/arnold_kurz_poster.jpg"
+                 aria-label="Kurzvideo zu Arnold, 20 Sekunden, hochkant, mit Text im Bild">
+            <source src="assets/Arnold_Kurz_v10.mp4" type="video/mp4">
+            <a href="assets/Arnold_Kurz_v10.mp4">Kurzvideo herunterladen</a>
+          </video>
+        </div>
+        <figcaption>Kurzvideo, 20 Sekunden, hochkant und auch ohne Ton verständlich. Alle Daten sind Beispieldaten aus dem Prototyp. <a href="assets/Arnold_Marketing_v9.mp4">Langfassung ansehen, 40 Sekunden</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-label="KI und kurz zu mir">
+    <div class="wrap two">
+      <div>
+        <h2 id="h-ki" data-rv>KI gehört zu meinem Arbeitsalltag.</h2>
+        <p class="body" data-rv>Ich verfolge KI-Neuheiten genau, probiere neue Werkzeuge aus und baue sie in meinen Arbeitsablauf ein. So ist auch der Prototyp von Arnold entstanden.</p>
+      </div>
+      <div>
+        <h2 id="h-kurz" data-rv>Kurz zu mir</h2>
+        <p class="body" data-rv>Ich studiere VWL an der LMU München. Nebenbei arbeite ich als Werkstudent (Specialist) bei Apple in der Rosenstraße.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="h-end">
+    <div class="wrap">
+      <h2 id="h-end" data-rv>Ich würde euch gern kennenlernen.</h2>
+      <ul class="btns" data-rv aria-label="Kontakt">
+        <li><a class="btn pri" href="mailto:dennislarrea@gmail.com">dennislarrea@gmail.com</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/dennislarrea/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (öffnet in neuem Tab)</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><p class="meta">Dennis Larrea Orellana · München</p></div>
+</footer>
+
+<script>
+(() => {
+  if (!document.documentElement.classList.contains("js")) return;
+
+  // Sanfte Einblendung beim Sichtbarwerden
+  const show = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("[data-rv]").forEach((el) => show.observe(el));
+
+  // Zahlen zählen hoch; im HTML steht immer der Endwert
+  const fmt = new Intl.NumberFormat("de-DE");
+  const count = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    count.unobserve(e.target);
+    const el = e.target, end = +el.dataset.end, t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - t0) / 1400, 1);
+      el.textContent = fmt.format(Math.round(end * (1 - Math.pow(2, -10 * p))));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt.format(end);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll(".n[data-end]").forEach((el) => count.observe(el));
+
+  // Telefone: erst auffächern, dann beim Scrollen weiter öffnen
+  const stage = document.querySelector("[data-stage]");
+  let ticking = false;
+  const track = () => {
+    ticking = false;
+    const r = stage.getBoundingClientRect();
+    const p = Math.min(Math.max(-r.top / (r.height * .9), 0), 1);
+    stage.style.setProperty("--p", p.toFixed(3));
+  };
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    stage.classList.add("settling");
+    requestAnimationFrame(() => stage.classList.add("in"));
+    setTimeout(() => stage.classList.remove("settling"), 1000);
+  }).observe(stage);
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(track); } }, { passive: true });
+})();
+</script>
+</body>
+</html>
