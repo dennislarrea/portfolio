@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reichweite, die man versteht · Dennis Larrea Orellana</title>
+<meta name="description" content="Ein Pitch in eigener Sache: Dennis Larrea Orellana zeigt die Zahlen aus seiner Creator-Zeit so, wie er sie für einen Pitch aufbereiten würde.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#0f0e0c; --bg2:#171512; --ink:#ece6da; --mute:#a59d8e; --line:rgba(236,230,218,.14);
+  --amber:#c9953c; --amber-d:#8a6526;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --serif:ui-serif,"New York",Charter,"Bitstream Charter",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --w:1080px; --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth}
+body{font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--amber)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--amber);color:#14110c;padding:8px 16px;z-index:30;text-decoration:none}
+.skip:focus{top:12px}
+/* Filmkorn */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* Hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;background:#080807}
+.strip{position:relative;width:100%;aspect-ratio:2.39/1;min-height:300px;background:var(--bg2);display:grid;align-content:center;padding:0 var(--pad);overflow:hidden;
+  border-block:1px solid var(--line)}
+.strip>div{position:relative;max-width:var(--w);margin:0 auto;width:100%}
+.hero h1{font:400 clamp(2.2rem,6.4vw,5.4rem)/1.05 var(--serif);letter-spacing:-.02em;max-width:14ch}
+.hero .sub{margin-top:1rem;color:var(--mute);max-width:36ch}
+.hero .name{display:inline-block;font:500 14px var(--sans);background:var(--amber);color:#14110c;padding:8px 16px;margin-bottom:1.5rem}
+.cue{align-self:start;justify-self:center;margin-top:28px;font:12px var(--mono);color:var(--mute)}
+.hero-t{animation:fade 2.6s var(--ease) both}
+.hero-t.d1{animation-delay:.5s}.hero-t.d2{animation-delay:1.3s}.hero-t.d3{animation-delay:2.2s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Szenen */
+main{display:block}
+.scene{padding:clamp(80px,14vw,160px) var(--pad);border-top:1px solid var(--line)}
+.scene>.in{max-width:var(--w);margin:0 auto}
+.mark{font:13px var(--mono);color:var(--amber);margin-bottom:1.5rem}
+h2{font:400 clamp(1.8rem,4.2vw,3.1rem)/1.12 var(--serif);letter-spacing:-.015em;max-width:20ch}
+.lead{color:var(--mute);margin-top:1.25rem;max-width:58ch}
+.note{font:12.5px/1.5 var(--mono);color:var(--mute);margin-top:1.5rem}
+/* Balken */
+.bars{margin-top:3rem;display:grid;gap:1rem}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:16px;align-items:center}
+.bar .n{font:15px var(--sans)}
+.bar .track{position:relative;height:30px;background:rgba(236,230,218,.05)}
+.bar .fill{position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--amber);transform-origin:left;transition:transform 1.5s var(--ease) var(--d,0s)}
+.bar .val{position:absolute;left:calc(var(--v) + 10px);top:50%;transform:translateY(-50%);font:13px var(--mono);color:var(--ink);white-space:nowrap}
+.bar:first-child .val{left:auto;right:10px;color:#14110c}
+.sum{margin-top:2.5rem;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sum b{font:400 clamp(2.4rem,6vw,4rem)/1 var(--serif)}
+.sum span{color:var(--mute)}
+table{border-collapse:collapse;margin-top:2rem;font-size:14px;width:100%;max-width:520px}
+caption{text-align:left;font:12.5px var(--mono);color:var(--mute);padding-bottom:8px}
+th,td{padding:7px 0;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right;font-family:var(--mono)}
+/* Kurve */
+.chart{position:relative;margin-top:3rem;padding:clamp(12px,3vw,28px);background:var(--bg2)}
+.strip::after,.chart::after{content:"";position:absolute;inset:12px;pointer-events:none;--c:var(--amber);background:linear-gradient(var(--c),var(--c)) 0 0/20px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 20px,linear-gradient(var(--c),var(--c)) 100% 0/20px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 20px,linear-gradient(var(--c),var(--c)) 0 100%/20px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 20px,linear-gradient(var(--c),var(--c)) 100% 100%/20px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 20px;background-repeat:no-repeat;opacity:.55}
+.chart::after{inset:8px;opacity:.4}
+.chart svg{display:block;width:100%;height:auto}
+.curve{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 2.6s var(--ease)}
+.area{fill:rgba(201,149,60,.10);transition:opacity 1.6s var(--ease) 1.2s}
+.peak{transition:opacity 1s var(--ease) 2.2s}
+.chart text{font:12px var(--mono);fill:var(--mute)}
+.chart text.pk{fill:var(--ink)}
+.stats{margin-top:2.5rem;display:flex;gap:clamp(24px,6vw,72px);flex-wrap:wrap}
+.stats div b{display:block;font:400 clamp(1.8rem,4vw,2.6rem)/1.1 var(--serif)}
+.stats div span{color:var(--mute);font-size:14px}
+.pitch{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pitch b{display:block;font:400 1.15rem/1.3 var(--serif);color:var(--amber);margin-bottom:.5rem}
+.pitch p{color:var(--mute);font-size:15px}
+.map{margin-top:2.5rem}
+.map text{font-size:14px}
+.map .mk circle{fill:var(--bg);stroke:var(--mute);stroke-width:2.5}
+.map .mk text{fill:var(--ink)}
+.map .me circle{fill:var(--amber);stroke:var(--amber)}
+.map .me text{fill:var(--amber)}
+/* Mix */
+.cols{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.col{background:var(--bg);padding:clamp(24px,4vw,40px)}
+.col h3{font:400 1.7rem/1.2 var(--serif)}
+.col .t{font:13px var(--mono);color:var(--amber);margin:.5rem 0 1rem}
+.col p{color:var(--mute)}
+.task{margin-top:2rem;max-width:62ch}
+/* Ablauf */
+.steps{list-style:none;padding:0;margin-top:3.5rem;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.steps::before,.steps .prog{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.steps .prog{background:var(--amber);transform-origin:left;transition:transform 2.4s var(--ease)}
+.steps li{position:relative;padding-top:32px}
+.steps li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--amber)}
+.steps b{display:block;font:400 1.25rem/1.3 var(--serif);margin-bottom:.25rem}
+.steps span{color:var(--mute);font-size:15px}
+/* Kontakt */
+.contact{margin-top:2.5rem;display:grid;gap:.5rem;font-size:18px}
+.contact span{font:13px var(--mono);color:var(--mute);display:inline-block;min-width:90px}
+.back{display:inline-block;margin-top:2.5rem;padding:12px 20px;border:1px solid var(--amber);text-decoration:none;transition:background .4s var(--ease),color .4s var(--ease)}
+.back:hover{background:var(--amber);color:#14110c}
+footer{padding:40px var(--pad);border-top:1px solid var(--line);font:12.5px var(--mono);color:var(--mute);text-align:center}
+.choose{padding-block:clamp(60px,10vw,110px)}
+.doors{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dcard{display:grid;gap:.5rem;padding:clamp(24px,4vw,40px);border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;transition:border-color .5s var(--ease),transform .5s var(--ease)}
+.dcard:hover,.dcard[aria-expanded=true]{border-color:var(--amber)}
+.dcard .k{display:grid;place-items:center;width:28px;height:28px;background:var(--amber);color:#14110c;font:500 14px var(--sans)}
+.dcard .t{font:400 clamp(1.8rem,4vw,2.6rem)/1.1 var(--serif)}
+.dcard .d{color:var(--mute);font-size:15px}
+.door{scroll-margin-top:0;outline:none}
+.up{padding:28px var(--pad) 0;max-width:calc(var(--w) + 2*var(--pad));margin:0 auto;font:13px var(--mono)}
+.door>.up:last-child{padding-bottom:40px}
+.js .door:not(.open){display:none}
+.js .has-open .hero,.js .has-open #wahl{display:none}
+.ex{margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ex b{display:block;font:400 1.25rem/1.3 var(--serif);color:var(--amber);margin-bottom:.5rem}
+.ex p{color:var(--mute);font-size:15px}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+/* Hub: Türen, Panels, Matrix, Marathon */
+.lb{display:none}
+.js .lb{display:block;position:fixed;left:0;right:0;height:17vh;background:#050504;z-index:25;pointer-events:none}
+.js .lb.t{top:0;transform:translateY(-101%)}
+.js .lb.b{bottom:0;transform:translateY(101%)}
+.js .has-open .hero,.js .has-open #wahl{display:none}
+a.dcard::after{content:"Öffnen";font:500 14px var(--sans);color:var(--amber);margin-top:.5rem}
+.doors{grid-template-columns:repeat(3,1fr)}
+.dtop{max-width:calc(var(--w) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.dtop .up{padding:28px 0 20px;margin:0;max-width:none}
+.dbox.dcard{display:grid}
+.dbox .t:focus{outline:none}
+.dtop+.scene{border-top:0;padding-top:clamp(48px,8vw,90px)}
+.door>.up{padding:28px var(--pad) 40px}
+/* Matrix */
+.mx{margin-top:2.5rem;padding:clamp(10px,2.5vw,26px)}
+.mx text{font-size:14px}
+.mx .ax{fill:none;stroke:rgba(236,230,218,.32);stroke-width:1.5}
+.mx .zone{fill:rgba(201,149,60,.08);stroke:var(--amber);stroke-width:1.5;stroke-dasharray:6 6}
+.mx .zt{fill:var(--amber)}
+.mx .mk{cursor:pointer}
+.mx .mk circle{fill:var(--bg);stroke:var(--mute);stroke-width:2.5;transition:stroke .4s var(--ease),r .4s var(--ease)}
+.mx .mk text{fill:var(--ink)}
+.mx .me circle{fill:var(--amber);stroke:var(--amber)}
+.mx .me text{fill:var(--amber)}
+.mx .mk.sel circle{stroke:var(--amber);r:9}
+.minfo{margin-top:1.25rem;min-height:3.4em;color:var(--ink);max-width:62ch}
+.mlist{display:none;list-style:none;padding:0;margin-top:1rem;gap:12px;flex-wrap:wrap}
+.js .mlist{display:flex}
+.mlist button{font:14px var(--sans);background:none;color:var(--ink);border:1px solid var(--line);padding:8px 14px;cursor:pointer;transition:border-color .4s var(--ease)}
+.mlist button:hover,.mlist button[aria-pressed=true]{border-color:var(--amber)}
+.mtext{margin-top:1.5rem;display:grid;gap:.5rem;max-width:62ch}
+.mtext dt{font-weight:600}.mtext dd{margin:0;color:var(--mute);font-size:15px}
+.js .mtext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.js .mx .ax{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) var(--d,0s)}
+.js .mx.on .ax{stroke-dashoffset:0}
+.js .mx .mk,.js .mx .zone,.js .mx .zt,.js .mx .al{opacity:0;transition:opacity 1.1s var(--ease) var(--d,0s)}
+.js .mx.on .mk,.js .mx.on .zone,.js .mx.on .zt,.js .mx.on .al{opacity:1}
+.mx .al{fill:var(--mute)}
+/* Planung */
+.lines{margin-top:2.5rem;display:grid;gap:1rem;max-width:68ch}
+.lines p{color:var(--mute)}.lines b{font:13px var(--mono);color:var(--amber);font-weight:400;display:inline-block;min-width:80px}
+.ph{margin-top:2.5rem}
+.ph .band{fill:rgba(236,230,218,.04)}
+.ph .band.tp{fill:rgba(201,149,60,.10)}
+.ph .race{fill:var(--amber)}
+.ph .bl{stroke:rgba(236,230,218,.2);stroke-width:1}
+.week{list-style:none;padding:0;margin-top:2.5rem;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.week li{padding:16px 12px 16px;min-height:104px;display:grid;align-content:space-between;color:var(--ink);font-size:14px;line-height:1.3}
+.week li b{font:13px var(--mono);font-weight:400}
+.week .r{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.week .e{background:rgba(201,149,60,.14)}.week .l{background:rgba(201,149,60,.28)}.week .tp{background:rgba(201,149,60,.52)}.week .i{background:var(--amber);color:#14110c}
+.legend{list-style:none;padding:0;margin-top:1rem;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.legend .r i{border:1px dashed var(--mute)}.legend .e i{background:rgba(201,149,60,.14);outline:1px solid var(--line)}.legend .l i{background:rgba(201,149,60,.28)}.legend .tp i{background:rgba(201,149,60,.52)}.legend .i i{background:var(--amber)}
+.js .week li{opacity:0;transform:translateY(12px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .week.on li{opacity:1;transform:none}
+.cap{font:13px/1.5 var(--mono);color:var(--mute);margin-top:1rem}
+::view-transition-old(root){animation:vt-out .45s var(--ease) both}
+::view-transition-new(root){animation:vt-in .6s var(--ease) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:720px){
+  .doors{grid-template-columns:1fr}
+  .mx text{font-size:27px}
+  .week{grid-template-columns:1fr}
+  .week li{min-height:0;grid-template-columns:70px 1fr;align-content:center;align-items:center;padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lb{display:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .js .mx .ax{stroke-dashoffset:0!important}
+  .js .mx .mk,.js .mx .zone,.js .mx .zt,.js .mx .al,.js .week li{opacity:1!important;transform:none!important}
+}
+
+/* Perfektionierung: Bars, Touch, Planer */
+.bar{min-height:44px;cursor:pointer;outline:none}
+.bar .fill{transition:transform 1.5s var(--ease) var(--d,0s),opacity .4s var(--ease)}
+.bars .bar:hover .fill,.bars .bar.sel .fill{background:#dba84c}
+.bars.hs .bar:not(.sel) .fill{opacity:.45}
+.bar:focus-visible .track{outline:2px solid var(--amber);outline-offset:3px}
+.up a,.contact a{display:inline-block;padding:12px 0}
+.mlist button{min-height:44px;padding:12px 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plan{margin-top:3rem;border:1px solid var(--line);background:var(--bg2);padding:clamp(20px,4vw,40px)}
+.plan h3{font:400 1.5rem/1.2 var(--serif);margin-bottom:1.5rem}
+.ctl{display:none}.js .ctl{display:block}
+.pl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.pl-k,.st .k{font:13px var(--mono);color:var(--mute)}
+.bt{display:block;font:400 clamp(3.2rem,11vw,5.6rem)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-in label{display:block;font:13px var(--mono);color:var(--mute);margin-bottom:6px}
+.pl-in input{font:20px var(--mono);font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0 16px;height:48px;width:11ch}
+.pl-in input[aria-invalid=true]{border-color:#e0a070}
+.pl-in input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.err{color:#e0a070;font-size:14px;margin-top:8px;min-height:1.4em;max-width:30ch}
+.slw{position:relative;margin-top:2rem;padding-bottom:56px}
+.js .slw{display:block}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;--p:40%}
+input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--amber) var(--p),rgba(236,230,218,.2) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--amber);border:4px solid var(--bg2);margin-top:-12px;transition:transform .3s var(--ease)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:4px;background:rgba(236,230,218,.2)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--amber)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--amber);border:4px solid var(--bg2);transition:transform .3s var(--ease)}
+.scale{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--mute);margin-top:2px}
+.dm{position:absolute;top:44px;transform:translateX(-50%);min-height:44px;padding:20px 12px 0;background:none;border:0;color:var(--amber);font:13px var(--mono);cursor:pointer;white-space:nowrap}
+.dm::before{content:"";position:absolute;top:2px;left:50%;width:2px;height:14px;background:var(--amber)}
+.dm:focus-visible{outline:2px solid var(--amber);outline-offset:0}
+.seg{border:1px solid var(--line);margin:1.5rem 0 0;padding:0;display:none;width:max-content;max-width:100%}
+.js .seg{display:flex}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;transition:background .3s var(--ease),color .3s var(--ease)}
+.seg input:checked+span{background:var(--amber);color:#14110c}
+.seg input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.stg{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st .v{font:400 clamp(1.8rem,4vw,2.5rem)/1.1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:.25rem}
+.st #vd{white-space:normal}
+.st .v small{font:13px var(--mono);color:var(--mute)}
+.st .s{color:var(--mute);font-size:14px;margin-top:.2rem}
+.spl{margin-top:2.5rem}
+.spl svg{display:block;width:100%;height:auto}
+.spl text{font:12px var(--mono);fill:var(--mute)}
+.sb{fill:var(--amber);transform-box:fill-box;transform-origin:center bottom;transition:transform .45s var(--ease),fill .3s var(--ease);cursor:pointer}
+.sb:hover,.sb.sel{fill:#dba84c}
+.rt{fill:var(--ink);transition:transform .45s var(--ease),opacity .4s var(--ease)}
+.tbl{margin-top:1.5rem}
+.tbl summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:13px var(--mono);color:var(--amber)}
+.tbl table{max-width:520px}
+.tbl th:nth-child(2),.tbl td:nth-child(2),.tbl th:last-child,.tbl td:last-child{text-align:right;font-family:var(--mono)}
+.week li em{font:normal 13px var(--mono)}
+.pb{cursor:pointer}.pb text{pointer-events:none}
+.ph .band{transition:fill .4s var(--ease)}
+.ph .pb:hover .band,.ph .pb.sel .band{fill:rgba(201,149,60,.2)}
+.ph .area,.ph .curve,.ph .peak{pointer-events:none}
+.phinfo{margin-top:1.25rem;min-height:7.5em;max-width:62ch}
+.phinfo b{font:400 1.3rem var(--serif);margin-right:.75rem}
+.phinfo .u{font:13px var(--mono);color:var(--amber)}
+.phinfo p{color:var(--mute);margin-top:.5rem}
+@media (max-width:720px){
+  .stg{grid-template-columns:1fr}
+  .ph text{font-size:25px}
+  .ph .pb[data-p=renntag] text{transform:translateY(-34px)}
+  .bars .bar{grid-template-columns:1fr;gap:4px}
+  .bars .bar .track{margin-top:20px}
+  .bars .bar .val,.bars .bar:first-child .val{left:0;right:auto;top:auto;bottom:calc(100% + 2px);transform:none;color:var(--mute)}
+  .steps:not(.three){grid-template-columns:1fr;gap:20px}
+  .steps:not(.three)::before,.steps:not(.three) .prog{display:none}
+  .dm{font-size:12px}
+  .pl-head{align-items:flex-start}
+  .week li em{grid-column:2}
+}
+/* Tür B: Vergleich, Tür C: Split-Chart */
+.mx text{font-size:19px}
+.mx .zone{fill:rgba(201,149,60,.12)}
+.mx .mk:focus-visible{outline:none}
+.mx .mk:focus-visible circle{stroke:var(--amber);stroke-width:4}
+.mx .mk.sel text{fill:var(--amber)}
+.mxgrid{margin-top:2.5rem;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px;align-items:start}
+.mxgrid .mx{margin-top:0}
+.mxleg{list-style:none;padding:0;margin-top:16px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.mxleg i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;box-sizing:border-box}
+.mxleg .lo{border:2px solid var(--mute);border-radius:50%}
+.mxleg .lf{background:var(--amber);border-radius:50%}
+.mxleg .lz{border:1px dashed var(--amber);background:rgba(201,149,60,.12)}
+.mcard{display:none;border:1px solid var(--line);background:var(--bg2);padding:24px;min-height:272px}
+.js .mcard{display:block}
+.mcard.arn{border-color:var(--amber)}
+.mcard h3{font:400 1.5rem/1.2 var(--serif)}
+.mcard p{margin-top:4px}
+.mcard .l{font:13px var(--mono);color:var(--mute);margin-top:20px}
+.mcard .mc0{color:var(--mute);margin-top:12px}
+.mcard .nf{border-left:2px solid var(--amber);padding-left:12px;color:var(--ink)}
+.mtab{margin-top:24px}
+.mtab table{max-width:none}
+.mtab td,.mtab th{vertical-align:top}
+.mtab th[scope=row]{font-weight:500;text-align:left}
+#tour{border-color:var(--amber);color:var(--amber)}
+.sbw{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:stretch}
+.sax{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:28px;font:12px var(--mono);color:var(--mute)}
+.sbars{--sh:260px;display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.sc{display:flex;flex-direction:column;background:none;border:0;padding:0;color:inherit;cursor:pointer;min-width:0}
+.sc .col{position:relative;height:var(--sh);border-bottom:1px solid rgba(236,230,218,.25);display:block}
+.sc .sb{position:absolute;left:18%;right:18%;bottom:0;background:var(--amber);transition:height .45s var(--ease),background-color .3s var(--ease)}
+.sc .rt{position:absolute;left:8%;right:8%;height:2px;background:var(--ink);transition:bottom .45s var(--ease),opacity .4s var(--ease)}
+.sc{overflow:visible}
+.sc .sv{position:absolute;left:-4px;right:-4px;white-space:nowrap;text-align:center;font:12px var(--mono);color:var(--mute);transition:bottom .45s var(--ease)}
+.sc .sl{display:block;height:28px;line-height:28px;font:12px var(--mono);color:var(--mute);text-align:center}
+.sc:hover .sb,.sc.sel .sb{background:#dba84c}
+.sc:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:900px){.mxgrid{grid-template-columns:1fr}.mcard{min-height:0}}
+@media (max-width:720px){.mx text{font-size:27px}.sbars{--sh:200px;gap:2px}.sc .sv{font-size:11px}.sc .sl{font-size:12px}}
+.dc2{display:grid;gap:.5rem;padding:clamp(24px,4vw,40px);border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;transition:border-color .5s var(--ease),transform .5s var(--ease)}
+.dc2:hover{border-color:var(--amber)}
+.dc2 .k{display:grid;place-items:center;width:28px;height:28px;background:var(--amber);color:#14110c;font:500 14px var(--sans)}
+.dc2 .t{font:400 clamp(1.8rem,4vw,2.6rem)/1.1 var(--serif)}
+.dc2 .d{color:var(--mute);font-size:15px}
+a.dc2::after{content:"Öffnen";font:500 14px var(--sans);color:var(--amber);margin-top:.5rem}
+.doors.two{grid-template-columns:1fr 1fr}
+.more{border-top:1px solid var(--line)}
+.more .mark{margin-bottom:0}
+.dc2:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:720px){.doors.two{grid-template-columns:1fr}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
+
+<header class="hero">
+  <div></div>
+  <div class="strip">
+    <div>
+      <p class="name hero-t d1">Dennis Larrea Orellana</p>
+      <h1 class="hero-t d2">Reichweite, die man versteht.</h1>
+      <p class="sub hero-t d3">Ein Pitch in eigener Sache, mit den Zahlen aus meiner Creator-Zeit.</p>
+    </div>
+  </div>
+  <p class="cue hero-t d3">Zu den Zahlen</p>
+</header>
+
+<main id="main">
+<section class="scene choose" id="wahl" aria-labelledby="sw">
+  <div class="in">
+    <p class="mark rv">Auswahl</p>
+    <h2 id="sw" class="rv" style="--d:.1s">Drei Türen, jede in etwa einer Minute</h2>
+    <div class="doors rv" style="--d:.2s">
+      <a class="dcard" href="#reichweite" data-door="reichweite" aria-controls="reichweite"><span class="k">A</span><span class="t">Reichweite</span><span class="d">Fünf Kanäle, Live-Kurve, Reporting</span></a>
+      <a class="dcard" href="#arnold" data-door="arnold" aria-controls="arnold"><span class="k">B</span><span class="t">Arnold</span><span class="d">Mein eigenes Projekt im Marktvergleich</span></a>
+      <a class="dcard" href="#planung" data-door="planung" aria-controls="planung"><span class="k">C</span><span class="t">Planung</span><span class="d">Plan, messen, anpassen, am Beispiel Marathon</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="door" id="reichweite">
+  <div class="dtop"><p class="up"><a href="#wahl" data-up>Zurück zur Auswahl</a></p>
+  <div class="dcard dbox"><span class="k">A</span><h2 class="t" tabindex="-1">Reichweite</h2><span class="d">Fünf Kanäle, Live-Kurve, Reporting</span></div></div>
+<section class="scene" aria-labelledby="s1">
+  <div class="in">
+    <p class="mark rv">01 / Reichweite</p>
+    <h2 id="s1" class="rv" style="--d:.1s">Fünf Kanäle, rund 2 Millionen Abonnenten</h2>
+    <p class="lead rv" style="--d:.2s">Als Creator Support habe ich fünf YouTube-Kanäle betreut. Der Balken zeigt, wie sich die Größe verteilt.</p>
+    <div class="bars rv" id="bars" role="group" aria-label="Abonnenten der fünf Kanäle, Kanal auswählen für Details" style="--d:.3s">
+      <div class="bar" tabindex="0" data-i="Ryley: ca. 930.000 Abonnenten, gerundet 45 % der Summe der fünf Kanäle." style="--v:100%;--d:0s"><span class="n">Ryley</span><div class="track"><div class="fill"></div><span class="val">ca. 930.000</span></div></div>
+      <div class="bar" tabindex="0" data-i="Mohamed Light: ca. 480.000 Abonnenten, gerundet 23 % der Summe der fünf Kanäle." style="--v:51.6%;--d:.12s"><span class="n">Mohamed Light</span><div class="track"><div class="fill"></div><span class="val">ca. 480.000</span></div></div>
+      <div class="bar" tabindex="0" data-i="mortenroyale ENG: ca. 260.000 Abonnenten, gerundet 12 % der Summe der fünf Kanäle." style="--v:28%;--d:.24s"><span class="n">mortenroyale ENG</span><div class="track"><div class="fill"></div><span class="val">ca. 260.000</span></div></div>
+      <div class="bar" tabindex="0" data-i="Daniel Slump: ca. 230.000 Abonnenten, gerundet 11 % der Summe der fünf Kanäle." style="--v:24.7%;--d:.36s"><span class="n">Daniel Slump</span><div class="track"><div class="fill"></div><span class="val">ca. 230.000</span></div></div>
+      <div class="bar" tabindex="0" data-i="mortenroyale: ca. 185.000 Abonnenten, gerundet 9 % der Summe der fünf Kanäle." style="--v:19.9%;--d:.48s"><span class="n">mortenroyale</span><div class="track"><div class="fill"></div><span class="val">ca. 185.000</span></div></div>
+    </div>
+    <p class="minfo" id="binfo" aria-live="polite">Kanal antippen oder auswählen für die Zahl.</p>
+    <p class="sum rv"><b>rund 2 Mio.</b><span>Abonnenten zusammen</span></p>
+    <p class="note rv">ca., eigene Angaben, Stand Dezember 2026</p>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="s2">
+  <div class="in">
+    <p class="mark rv">02 / Live</p>
+    <h2 id="s2" class="rv" style="--d:.1s">Zwei Jahre Twitch, mit Zuschauern in Echtzeit</h2>
+    <div class="stats rv" style="--d:.2s">
+      <div><b>über 5.500</b><span>Follower</span></div>
+      <div><b>über 2.000</b><span>Peak an gleichzeitigen Live-Zuschauern</span></div>
+    </div>
+    <figure class="chart rv" id="chart" style="--d:.3s">
+      <svg viewBox="0 0 800 280" role="img" aria-label="Illustrierte Live-Kurve mit einem markierten Peak von über 2.000 gleichzeitigen Zuschauern. Illustration, kein Messverlauf.">
+        <line x1="40" y1="240" x2="780" y2="240" stroke="rgba(236,230,218,.25)"/>
+        <path class="area" d="M40 240 C120 230 170 200 230 170 S320 150 370 120 S430 40 480 40 S560 110 620 140 S700 190 780 205 L780 240 Z"/>
+        <path class="curve" pathLength="1" d="M40 240 C120 230 170 200 230 170 S320 150 370 120 S430 40 480 40 S560 110 620 140 S700 190 780 205"/>
+        <g class="peak">
+          <line x1="480" y1="46" x2="480" y2="240" stroke="rgba(236,230,218,.35)" stroke-dasharray="3 5"/>
+          <circle cx="480" cy="40" r="6" fill="#0f0e0c" stroke="#c9953c" stroke-width="2.5"/>
+          <text class="pk" x="494" y="34">Peak: über 2.000 live</text>
+        </g>
+        <text x="40" y="266">Start</text><text x="780" y="266" text-anchor="end">Ende des Streams</text>
+      </svg>
+      <figcaption class="note">Illustration, kein Messverlauf</figcaption>
+    </figure>
+    <p class="lead rv">Im Chat sieht man sofort, wann Leute bleiben und wann sie gehen.</p>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="s3">
+  <div class="in">
+    <p class="mark rv">03 / Mix</p>
+    <h2 id="s3" class="rv" style="--d:.1s">Live gegen On-Demand</h2>
+    <div class="cols rv" style="--d:.2s">
+      <div class="col"><h3>Twitch</h3><p class="t">live</p><p>Das Feedback kommt sofort. Was nicht funktioniert, merke ich im Chat, während ich es noch ändern kann.</p></div>
+      <div class="col"><h3>YouTube</h3><p class="t">on demand</p><p>Die Wirkung zeigt sich über Tage. Ein Video braucht Zeit, bis klar ist, wie es läuft.</p></div>
+    </div>
+    <p class="task lead rv">Meine Aufgabe: Uploads und Streams planen, nach einer Woche prüfen, wie die Views laufen, und gelegentlich Titel anpassen.</p>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="s4">
+  <div class="in">
+    <p class="mark rv">04 / Reporting</p>
+    <h2 id="s4" class="rv" style="--d:.1s">Vier Schritte vom Ziel zum Bericht</h2>
+    <ol class="steps rv" id="steps" style="--d:.2s">
+      <span class="prog" aria-hidden="true"></span>
+      <li><b>Ziel festlegen</b><span>Was soll sich ändern</span></li>
+      <li><b>Zielgruppe benennen</b><span>Für wen gilt das Ziel</span></li>
+      <li><b>Nach einer Woche messen</b><span>Was ist passiert</span></li>
+      <li><b>Ergebnis verständlich berichten</b><span>So, dass andere handeln können</span></li>
+    </ol>
+    <p class="lead rv">Das ist dieselbe Logik wie bei Apple: Wirkung erkennen und fürs Team aufbereiten.</p>
+  </div>
+</section>
+
+  <section class="scene more" aria-label="Weitere Türen"><div class="in"><p class="mark">Weiter mit</p><div class="doors two"><a class="dc2" href="#arnold" data-go="arnold"><span class="k">B</span><span class="t">Arnold</span><span class="d">Mein eigenes Projekt im Marktvergleich</span></a><a class="dc2" href="#planung" data-go="planung"><span class="k">C</span><span class="t">Planung</span><span class="d">Plan, messen, anpassen, am Beispiel Marathon</span></a></div></div></section>
+  <p class="up"><a href="#wahl" data-up>Zurück zur Auswahl</a></p>
+</div>
+
+<div class="door" id="arnold">
+  <div class="dtop"><p class="up"><a href="#wahl" data-up>Zurück zur Auswahl</a></p>
+  <div class="dcard dbox"><span class="k">B</span><h2 class="t" tabindex="-1">Arnold</h2><span class="d">Mein eigenes Projekt im Marktvergleich</span></div></div>
+  <section class="scene" aria-labelledby="sa">
+    <div class="in">
+      <p class="mark rv">05 / Arnold, dieselbe Logik</p>
+      <h2 id="sa" class="rv" style="--d:.1s">Wo Arnold im Markt stehen soll</h2>
+      <div class="mxgrid rv" style="--d:.15s">
+      <div class="mxl">
+      <figure class="chart mx rv">
+        <svg viewBox="0 0 800 520" role="img" aria-label="Positionierungskarte, meine Einschätzung. Horizontal von Tippen bis Sprache, vertikal von generisch bis kennt das Studiogerät. EGYM Genius und Alpha Progression liegen auf der Tipp-Seite mit Studiowissen. Hevy liegt auf der Tipp-Seite, generisch. Sprachlogger wie RepTalk, Trevo und Copper liegen auf der Sprach-Seite, generisch. Arnold zielt auf Sprache plus Studiowissen, zu beweisen. Einzelheiten stehen in der Liste darunter.">
+          <path class="ax" pathLength="1" d="M400 50V470" style="--d:.2s"/>
+          <path class="ax" pathLength="1" d="M60 260H740" style="--d:.5s"/>
+          <text class="al" x="400" y="30" text-anchor="middle" style="--d:.9s">Kennt das Studiogerät</text>
+          <text class="al" x="400" y="504" text-anchor="middle" style="--d:.9s">Generisch</text>
+          <text class="al" x="60" y="284" style="--d:.9s">Tippen</text>
+          <text class="al" x="740" y="284" text-anchor="end" style="--d:.9s">Sprache</text>
+          <rect class="zone" x="408" y="58" width="326" height="184" style="--d:2.4s"/>
+          <text class="zt" x="726" y="86" text-anchor="end" style="--d:2.6s">Lücke: zu beweisen</text>
+          <g class="mk" data-m="egym" style="--d:1.2s"><circle cx="155" cy="134" r="6"/><text x="170" y="139">EGYM Genius</text></g>
+          <g class="mk" data-m="alpha" style="--d:1.5s"><circle cx="170" cy="201" r="6"/><text><tspan x="185" y="196">Alpha</tspan><tspan x="185" dy="1.2em">Progression</tspan></text></g>
+          <g class="mk" data-m="hevy" style="--d:1.8s"><circle cx="196" cy="352" r="6"/><text x="211" y="357">Hevy</text></g>
+          <g class="mk" data-m="voice" style="--d:2.1s"><circle cx="631" cy="352" r="6"/><text text-anchor="end"><tspan x="616" y="340">RepTalk,</tspan><tspan x="616" dy="1.2em">Trevo,</tspan><tspan x="616" dy="1.2em">Copper</tspan></text></g>
+          <g class="mk me" data-m="arnold" style="--d:2.8s"><circle cx="631" cy="151" r="8"/><text x="614" y="156" text-anchor="end">Arnold</text></g>
+        </svg>
+        <figcaption class="cap">Meine Einschätzung aus öffentlichen Informationen, Stand 3. Dezember 2026.</figcaption>
+      </figure>
+        <ul class="mxleg" aria-label="Legende">
+          <li><i class="lo"></i>Wettbewerber</li><li><i class="lf"></i>Arnold, Zielposition</li><li><i class="lz"></i>Lücke, noch frei</li>
+        </ul>
+        <p class="cap">Waagerecht: wie man loggt, tippen oder sprechen. Senkrecht: wie gut das Produkt das konkrete Studiogerät kennt.</p>
+        <ul class="mlist" aria-label="Produkt auswählen">
+          <li><button type="button" data-m="egym" aria-pressed="false">EGYM Genius</button></li>
+          <li><button type="button" data-m="alpha" aria-pressed="false">Alpha Progression</button></li>
+          <li><button type="button" data-m="hevy" aria-pressed="false">Hevy</button></li>
+          <li><button type="button" data-m="voice" aria-pressed="false">RepTalk, Trevo, Copper</button></li>
+          <li><button type="button" data-m="arnold" aria-pressed="false">Arnold</button></li>
+          <li><button type="button" id="tour" hidden aria-pressed="false">Rundgang starten</button></li>
+        </ul>
+      </div>
+      <aside class="mcard" id="mcard" aria-live="polite"><h3 id="mcT">Einordnung</h3><p class="mc0" id="mcP">Ein Produkt wählen oder den Rundgang laufen lassen.</p>
+        <p class="l" id="mcL1" hidden></p><p id="mcA" hidden></p><p class="l" id="mcL2" hidden></p><p class="nf" id="mcB" hidden></p></aside>
+      </div>
+      <div class="mtab" hidden>
+        <table><caption>Die fünf Produkte im Vergleich, meine Einschätzung aus öffentlichen Informationen</caption>
+          <thead><tr><th scope="col">Produkt</th><th scope="col">Was es kann</th><th scope="col">In meiner Recherche nicht gefunden</th></tr></thead>
+          <tbody>
+            <tr data-m="egym"><th scope="row">EGYM Genius</th><td>Studioprofile</td><td>Spracheingabe</td></tr>
+            <tr data-m="alpha"><th scope="row">Alpha Progression</th><td>Deutsch, Vorschlag pro Satz, Studioprofile</td><td>Spracheingabe</td></tr>
+            <tr data-m="hevy"><th scope="row">Hevy</th><td>Hakt Sätze vom Sperrbildschirm ab</td><td>Gesprochene Eingabe mit aktivem Satz als Kontext</td></tr>
+            <tr data-m="voice"><th scope="row">RepTalk, Trevo, Copper</th><td>Gesprochenes Loggen</td><td>Kenntnis der konkreten Maschine im Studio</td></tr>
+            <tr data-m="arnold"><th scope="row">Arnold</th><td>Ziel: kurze deutsche Befehle, aktiver Satz und echte Studiomaschine zusammen</td><td>Noch zu beweisen</td></tr>
+          </tbody></table>
+      </div>
+      <p class="lead rv">Konzept, Design, Prototyp, Video und Fallstudie habe ich selbst mit KI gebaut. Die iPhone-App setzen zwei Freunde um, ich verantworte Konzept und Design.</p>
+      <a class="back rv" href="arnold-fallstudie/index.html" lang="en">Ganze Fallstudie lesen (EN)</a>
+    </div>
+  </section>
+  <section class="scene more" aria-label="Weitere Türen"><div class="in"><p class="mark">Weiter mit</p><div class="doors two"><a class="dc2" href="#reichweite" data-go="reichweite"><span class="k">A</span><span class="t">Reichweite</span><span class="d">Fünf Kanäle, Live-Kurve, Reporting</span></a><a class="dc2" href="#planung" data-go="planung"><span class="k">C</span><span class="t">Planung</span><span class="d">Plan, messen, anpassen, am Beispiel Marathon</span></a></div></div></section>
+  <p class="up"><a href="#wahl" data-up>Zurück zur Auswahl</a></p>
+</div>
+
+<div class="door" id="planung">
+  <div class="dtop"><p class="up"><a href="#wahl" data-up>Zurück zur Auswahl</a></p>
+  <div class="dcard dbox"><span class="k">C</span><h2 class="t" tabindex="-1">Planung</h2><span class="d">Plan, messen, anpassen, am Beispiel Marathon</span></div></div>
+  <section class="scene" aria-labelledby="sp">
+    <div class="in">
+      <p class="mark rv">06 / Planung</p>
+      <h2 id="sp" class="rv" style="--d:.1s">Plan, messen, anpassen</h2>
+      <ol class="steps three rv" id="thread" style="--d:.2s">
+        <span class="prog" aria-hidden="true"></span>
+        <li><b>Plan</b><span>Ziel und Weg festlegen</span></li>
+        <li><b>Messen</b><span>Prüfen, was passiert</span></li>
+        <li><b>Anpassen</b><span>Nachsteuern, wo es nötig ist</span></li>
+      </ol>
+      <div class="lines rv">
+        <p><b>Creator</b>Streams und Uploads mitgeplant, nach einer Woche die Views geprüft, gelegentlich Titel angepasst.</p>
+        <p><b>Apple</b>Im Pilotprojekt mit interaktiven Demos, das KPIs steigern sollte, erkannt, was funktioniert, und regelmäßig Präsentationen fürs Team vorbereitet.</p>
+      </div>
+    </div>
+  </section>
+  <section class="scene" aria-labelledby="sm">
+    <div class="in">
+      <p class="mark rv">07 / Marathon</p>
+      <h2 id="sm" class="rv" style="--d:.1s">Der Marathon als Planungsbeispiel</h2>
+      <p class="lead rv" style="--d:.2s">Erster Marathon im Oktober 2025, Zielzeit 4 Stunden, nach eigenem Plan trainiert, geschafft in rund vier Stunden.</p>
+
+      <figure class="chart ph rv" style="--d:.1s">
+        <svg viewBox="0 -34 800 334" role="img" aria-label="Illustrierte Belastungskurve ohne Achsenwerte. Im Aufbau steigt die Belastung, in der Spitze erreicht sie den höchsten Punkt, im Tapering fällt sie deutlich ab, am Renntag steht ein einzelner markierter Punkt. Beispielstruktur, kein dokumentierter Trainingsverlauf. Die Phasen lassen sich über die Schaltflächen darunter auswählen.">
+          <g class="pb sel" data-p="aufbau"><rect class="band" x="40" y="40" width="260" height="220"/><text x="52" y="30">Aufbau</text></g>
+          <g class="pb" data-p="spitze"><rect class="band" x="300" y="40" width="240" height="220"/><text x="312" y="30">Spitze</text></g>
+          <g class="pb" data-p="tapering"><rect class="band tp" x="540" y="40" width="160" height="220"/><text x="552" y="30">Tapering</text></g>
+          <g class="pb" data-p="renntag"><rect class="band" x="700" y="40" width="80" height="220"/><text x="788" y="30" text-anchor="end">Renntag</text></g>
+          <line class="bl" x1="40" y1="260" x2="780" y2="260"/>
+          <path class="area" d="M40 245 C110 230 170 200 230 182 S320 140 380 118 S450 78 500 70 S540 82 565 120 S640 205 700 214 L700 260 L40 260 Z"/>
+          <path class="curve" pathLength="1" d="M40 245 C110 230 170 200 230 182 S320 140 380 118 S450 78 500 70 S540 82 565 120 S640 205 700 214"/>
+          <g class="peak"><line x1="740" y1="260" x2="740" y2="110" stroke="rgba(236,230,218,.35)" stroke-dasharray="3 5"/><circle class="race" cx="740" cy="104" r="8"/></g>
+        </svg>
+        <figcaption class="cap">Beispielstruktur zur Illustration, kein dokumentierter Trainingsverlauf.</figcaption>
+      </figure>
+      <ul class="mlist phb" aria-label="Phase auswählen">
+        <li><button type="button" data-p="aufbau" aria-pressed="true">Aufbau</button></li>
+        <li><button type="button" data-p="spitze" aria-pressed="false">Spitze</button></li>
+        <li><button type="button" data-p="tapering" aria-pressed="false">Tapering</button></li>
+        <li><button type="button" data-p="renntag" aria-pressed="false">Renntag</button></li>
+      </ul>
+      <div class="phinfo" aria-live="polite"><b id="phT">Aufbau</b><span class="u" id="phU">Wochenumfang: steigt schrittweise</span><p id="phD">Überwiegend lockere Läufe, der lange Lauf wird nach und nach länger.</p></div>
+
+      <div class="plan rv" id="plan" style="--d:.1s">
+        <h3>Plan-Rechner</h3>
+        <div class="pl-head">
+          <div><p class="pl-k">Zielzeit</p><output class="bt" id="bt" for="zs zt" aria-hidden="true">4:00:00</output></div>
+          <div class="ctl pl-in"><label for="zt">Zielzeit eintippen (h:mm:ss)</label><input id="zt" type="text" inputmode="numeric" autocomplete="off" value="4:00:00" aria-describedby="zterr"><p class="err" id="zterr" role="status"></p></div>
+        </div>
+        <div class="ctl slw">
+          <label class="sr" for="zs">Zielzeit von 2 bis 7 Stunden, Schritt eine Minute</label>
+          <input id="zs" type="range" min="120" max="420" step="1" value="240" aria-valuetext="4:00:00">
+          <div class="scale" aria-hidden="true"><span>2:00</span><span>7:00</span></div>
+          <button type="button" class="dm" id="dm" style="left:calc(14px + (100% - 28px) * .4)">Meine Zielzeit: 4:00:00 (5:41 min/km)</button>
+        </div>
+        <fieldset class="ctl seg"><legend class="sr">Tempoverlauf</legend>
+          <label><input type="radio" name="sp" value="even" checked><span>Gleichmäßig</span></label>
+          <label><input type="radio" name="sp" value="neg"><span>Negative Split</span></label>
+        </fieldset>
+        <div class="stg">
+          <div class="st"><p class="k">Pace</p><p class="v"><span id="vp">5:41</span> <small>min/km</small></p><p class="s" id="vps">gleichmäßig verteilt</p></div>
+          <div class="st"><p class="k">Halbmarathon</p><p class="v"><span id="vh">2:00:00</span></p><p class="s">nach 21,0975 km</p></div>
+          <div class="st"><p class="k">Vergleich mit meiner Zielpace</p><p class="v"><span id="vd">Meine Zielzeit</span></p><p class="s" id="vds">Das ist meine Zielzeit, Vergleichswert 5:41 min/km</p></div>
+        </div>
+        <figure class="spl">
+          <div class="sbw"><div class="sax" aria-hidden="true"><span>8:30</span><span>4:30</span></div><div class="sbars" role="group" aria-label="Pace je 5-Kilometer-Abschnitt, Abschnitt antippen für Details"><button type="button" class="sc" data-i="0" aria-label="Abschnitt 1, 5"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">5</span></button><button type="button" class="sc" data-i="1" aria-label="Abschnitt 2, 10"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">10</span></button><button type="button" class="sc" data-i="2" aria-label="Abschnitt 3, 15"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">15</span></button><button type="button" class="sc" data-i="3" aria-label="Abschnitt 4, 20"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">20</span></button><button type="button" class="sc" data-i="4" aria-label="Abschnitt 5, 25"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">25</span></button><button type="button" class="sc" data-i="5" aria-label="Abschnitt 6, 30"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">30</span></button><button type="button" class="sc" data-i="6" aria-label="Abschnitt 7, 35"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">35</span></button><button type="button" class="sc" data-i="7" aria-label="Abschnitt 8, 40"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">40</span></button><button type="button" class="sc" data-i="8" aria-label="Abschnitt 9, Ziel"><span class="col"><span class="sv" style="bottom:calc(29.7% + 4px)">5:41</span><span class="sb" style="height:29.7%"></span><span class="rt" style="bottom:29.7%;opacity:0"></span></span><span class="sl">Ziel</span></button></div></div>
+          <p class="minfo" id="sinfo">Balken antippen für Zeit und Pace des Abschnitts.</p>
+          <p class="cap" id="slg">Balkenhöhe: Pace des Abschnitts in min/km, Skala fest von 4:30 bis 8:30, außerhalb bleibt der Balken am Rand. Bei Negative Split zeigt der helle Strich das gleichmäßige Tempo.</p>
+        </figure>
+        <p class="sr" id="plsum" aria-live="polite"></p>
+        <p class="note">Rechenbeispiel, gebaut im Dezember 2026. Keine Messwerte und kein dokumentierter Trainingsverlauf.</p>
+      </div>
+
+      <ol class="week rv" id="week" style="--d:.1s" aria-label="Beispielwoche, sieben Tage, Tempi aus der Zielzeit">
+        <li class="r" style="--d:.0s"><b>Mo</b><span>Ruhetag</span></li>
+        <li class="i" style="--d:.08s"><b>Di</b><span>Intervalle</span><em data-pc="int">5:11 min/km</em></li>
+        <li class="e" style="--d:.16s"><b>Mi</b><span>Lockerer Lauf</span><em data-pc="easy">6:41 bis 7:11 min/km</em></li>
+        <li class="tp" style="--d:.24s"><b>Do</b><span>Tempolauf</span><em data-pc="tempo">5:31 min/km</em></li>
+        <li class="r" style="--d:.32s"><b>Fr</b><span>Ruhetag</span></li>
+        <li class="e" style="--d:.4s"><b>Sa</b><span>Lockerer Lauf</span><em data-pc="easy">6:41 bis 7:11 min/km</em></li>
+        <li class="l" style="--d:.48s"><b>So</b><span>Langer Lauf</span><em data-pc="easy">6:41 bis 7:11 min/km</em></li>
+      </ol>
+      <ul class="legend" aria-label="Legende">
+        <li class="r"><i></i>Ruhetag</li><li class="e"><i></i>Lockerer Lauf</li><li class="i"><i></i>Intervalle</li><li class="tp"><i></i>Tempolauf</li><li class="l"><i></i>Langer Lauf</li>
+      </ul>
+      <p class="cap">Beispielstruktur zur Illustration, kein dokumentierter Trainingsverlauf. Die Tempi sind Faustwerte aus der Zielzeit: locker Zielpace plus 60 bis 90 Sekunden, Tempo minus 10, Intervalle minus 30. Keine Trainingsvorgabe.</p>
+    </div>
+  </section>
+  <section class="scene more" aria-label="Weitere Türen"><div class="in"><p class="mark">Weiter mit</p><div class="doors two"><a class="dc2" href="#reichweite" data-go="reichweite"><span class="k">A</span><span class="t">Reichweite</span><span class="d">Fünf Kanäle, Live-Kurve, Reporting</span></a><a class="dc2" href="#arnold" data-go="arnold"><span class="k">B</span><span class="t">Arnold</span><span class="d">Mein eigenes Projekt im Marktvergleich</span></a></div></div></section>
+  <p class="up"><a href="#wahl" data-up>Zurück zur Auswahl</a></p>
+</div>
+
+<section class="scene" aria-labelledby="s6">
+  <div class="in">
+    <p class="mark rv">08 / Hinweis und Kontakt</p>
+    <h2 id="s6" class="rv" style="--d:.1s">Alle Zahlen sind eigene Angaben und gerundet, keine Marktdaten.</h2>
+    <p class="lead rv" style="--d:.15s">Plan-Rechner, Phasen-Grafik und Beispielwoche sind Illustrationen, keine Messwerte.</p>
+    <div class="contact rv" style="--d:.2s">
+      <div><span>E-Mail</span><a href="mailto:dennislarrea@gmail.com">dennislarrea@gmail.com</a></div>
+      <div><span>LinkedIn</span><a href="https://linkedin.com/in/dennislarrea">linkedin.com/in/dennislarrea</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Dennis Larrea Orellana, Dezember 2026</footer>
+<script>
+/*calc*/
+var DK=42.195,HK=21.0975,ND=0.03,DEN=14400/42.195;
+function fmtT(t){t=Math.round(t);return Math.floor(t/3600)+":"+("0"+Math.floor(t%3600/60)).slice(-2)+":"+("0"+t%60).slice(-2)}
+function fmtP(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function calc(T,neg){var p=T/DK,d=neg?ND:0,a=p*(1+d),b=p*(1-d);
+  var cum=function(x){return x<=HK?a*x:a*HK+b*(x-HK)};
+  var km=[5,10,15,20,25,30,35,40,DK],prev=0;
+  var sp=km.map(function(x){var r={km:x,t:cum(x),ref:p*x,pace:(cum(x)-cum(prev))/(x-prev)};prev=x;return r});
+  return{p:p,a:a,b:b,half:cum(HK),splits:sp}}
+function parseT(v){var m=/^(\d{1,2}):([0-5]\d)(?::([0-5]\d))?$/.exec(v.trim());return m?+m[1]*3600+ +m[2]*60+(+m[3]||0):null}
+/*end*/
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)};
+
+  /* Reveal */
+  var sel='.rv,.bars,.chart,.steps,.week';
+  var io=null;
+  if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll(sel).forEach(function(e){io.observe(e)})}
+  else document.querySelectorAll(sel).forEach(function(e){e.classList.add('on')});
+
+  /* Reichweiten-Balken */
+  var bw=$('bars'),binfo=$('binfo'),bars=[].slice.call(bw.querySelectorAll('.bar'));
+  function pickBar(b){binfo.textContent=b.dataset.i;bw.classList.add('hs');bars.forEach(function(x){x.classList.toggle('sel',x===b)})}
+  bars.forEach(function(b){['mouseenter','focus','click'].forEach(function(ev){b.addEventListener(ev,function(){pickBar(b)})})});
+  bw.addEventListener('mouseleave',function(){bw.classList.remove('hs');bars.forEach(function(x){x.classList.remove('sel')})});
+
+  /* Matrix */
+  var marks=[].slice.call(document.querySelectorAll('.mx .mk')),btns=[].slice.call(document.querySelectorAll('#arnold .mlist button[data-m]')),
+    mrows={};[].slice.call(document.querySelectorAll('.mtab tr[data-m]')).forEach(function(r){mrows[r.dataset.m]=r});
+  var tourBtn=$('tour'),morder=['egym','alpha','hevy','voice','arnold'],mi=-1,tm=0,mUser=false;
+  function pick(m){var r=mrows[m];if(!r)return;var n=r.cells[0].textContent,a=r.cells[1].textContent,b=r.cells[2].textContent,ar=m==='arnold';
+    $('mcT').textContent=n;$('mcP').hidden=true;
+    $('mcL1').hidden=$('mcA').hidden=$('mcL2').hidden=$('mcB').hidden=false;
+    $('mcL1').textContent=ar?'Ziel':'Was es kann';$('mcA').textContent=a;
+    $('mcL2').textContent=ar?'Status':'In meiner Recherche nicht gefunden';$('mcB').textContent=b;
+    $('mcard').classList.toggle('arn',ar);
+    marks.forEach(function(g){g.classList.toggle('sel',g.dataset.m===m)});btns.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m===m)});mi=morder.indexOf(m)}
+  function stopTour(user){clearInterval(tm);tm=0;if(user)mUser=true;if(tourBtn){tourBtn.setAttribute('aria-pressed','false');tourBtn.textContent='Rundgang starten'}}
+  function startTour(){stopTour();tm=setInterval(function(){pick(morder[(mi+1)%5])},4500);tourBtn.setAttribute('aria-pressed','true');tourBtn.textContent='Rundgang pausieren'}
+  function tourSync(id){if(reduce||!tourBtn)return;if(id==='arnold'&&!mUser){mi=-1;pick(morder[0]);startTour()}else if(id!=='arnold')stopTour(false)}
+  if(tourBtn&&!reduce){tourBtn.hidden=false;tourBtn.addEventListener('click',function(){if(tm)stopTour(true);else{mUser=true;startTour()}})}
+  marks.forEach(function(g){var nm=mrows[g.dataset.m].cells[0].textContent;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',nm+', Einordnung anzeigen');
+    g.addEventListener('mouseenter',function(){stopTour(true);pick(g.dataset.m)});g.addEventListener('click',function(){stopTour(true);pick(g.dataset.m)});
+    g.addEventListener('focus',function(){stopTour(true);pick(g.dataset.m)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();stopTour(true);pick(g.dataset.m)}})});
+  btns.forEach(function(b){b.addEventListener('click',function(){stopTour(true);pick(b.dataset.m)});b.addEventListener('focus',function(){stopTour(true);pick(b.dataset.m)})});
+
+  /* Phasen */
+  var PH={aufbau:['Aufbau','Wochenumfang: steigt schrittweise','Überwiegend lockere Läufe, der lange Lauf wird nach und nach länger.'],
+    spitze:['Spitze','Wochenumfang: am höchsten','Längste Läufe, Tempoeinheiten nahe der Zielpace, Intervalle als Würze.'],
+    tapering:['Tapering','Wochenumfang: sinkt deutlich','Umfang zurückfahren, Intensität kurz beibehalten, damit der Körper erholt am Start steht.'],
+    renntag:['Renntag','Wochenumfang: Ruhe davor, dann das Rennen','Das gleichmäßige Tempo aus dem Plan-Rechner ist die Vorlage, nicht zu schnell starten.']};
+  var pbs=[].slice.call(document.querySelectorAll('.pb')),pbtn=[].slice.call(document.querySelectorAll('.phb button'));
+  function showPh(k){var p=PH[k];if(!p)return;$('phT').textContent=p[0];$('phU').textContent=p[1];$('phD').textContent=p[2];
+    pbs.forEach(function(g){g.classList.toggle('sel',g.dataset.p===k)});pbtn.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k)})}
+  pbs.forEach(function(g){g.addEventListener('mouseenter',function(){showPh(g.dataset.p)});g.addEventListener('click',function(){showPh(g.dataset.p)})});
+  pbtn.forEach(function(b){b.addEventListener('click',function(){showPh(b.dataset.p)});b.addEventListener('focus',function(){showPh(b.dataset.p)})});
+
+  /* Plan-Rechner */
+  var S={T:14400,neg:false},tw={},MAXT=25200,sumT=0,errT=0,last=null;
+  var zs=$('zs'),zt=$('zt'),zterr=$('zterr');
+  function tween(k,to,fmt,el){var s=tw[k];if(!s){tw[k]=s={v:to,raf:0};el.textContent=fmt(to);return}
+    cancelAnimationFrame(s.raf);if(reduce){s.v=to;el.textContent=fmt(to);return}
+    var from=s.v,t0=performance.now(),d=380;clearTimeout(s.tm);s.tm=setTimeout(function(){cancelAnimationFrame(s.raf);s.v=to;el.textContent=fmt(to)},d+60);/* Endwert sicher, auch ohne Frames */
+    (function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);s.v=from+(to-from)*e;el.textContent=fmt(s.v);if(p<1)s.raf=requestAnimationFrame(f)})(t0)}
+  var scs=[].slice.call(document.querySelectorAll('.sc')),sbs=scs.map(function(x){return x.querySelector('.sb')}),rts=scs.map(function(x){return x.querySelector('.rt')}),svs=scs.map(function(x){return x.querySelector('.sv')});
+  function ph(pc){return Math.max(2,Math.min(100,(pc-270)/240*100))}
+  function render(src){
+    var c=calc(S.T,S.neg);last=c;
+    tween('bt',S.T,fmtT,$('bt'));tween('vp',c.p,fmtP,$('vp'));tween('vh',c.half,fmtT,$('vh'));
+    var d=c.p-DEN,ad=Math.abs(d);
+    if(ad<1){var s0=tw.vd;if(s0){cancelAnimationFrame(s0.raf);clearTimeout(s0.tm);delete tw.vd}
+      $('vd').textContent='Meine Zielzeit';$('vds').textContent='Das ist meine Zielzeit, Vergleichswert 5:41 min/km'}
+    else{tween('vd',ad,function(v){return Math.round(v)+' s'},$('vd'));
+      $('vds').textContent=d>0?'langsamer pro km als meine Zielpace':'schneller pro km als meine Zielpace'}
+    $('vps').textContent=S.neg?'1. Hälfte '+fmtP(c.a)+', 2. Hälfte '+fmtP(c.b):'gleichmäßig verteilt';
+    c.splits.forEach(function(r,i){var h=ph(r.pace);sbs[i].style.height=h+'%';svs[i].style.bottom='calc('+h+'% + 4px)';svs[i].textContent=fmtP(r.pace);
+      rts[i].style.bottom=ph(c.p)+'%';rts[i].style.opacity=S.neg?1:0});
+    document.querySelectorAll('[data-pc]').forEach(function(e){var k=e.dataset.pc,p=c.p;
+      e.textContent=k==='easy'?fmtP(p+60)+' bis '+fmtP(p+90)+' min/km':fmtP(k==='tempo'?p-10:p-30)+' min/km'});
+    var m=Math.max(120,Math.min(420,Math.round(S.T/60)));
+    if(src!=='s')zs.value=m;
+    if(src!=='t')zt.value=fmtT(S.T);
+    zs.style.setProperty('--p',((m-120)/300*100)+'%');zs.setAttribute('aria-valuetext',fmtT(S.T));
+    clearTimeout(sumT);sumT=setTimeout(function(){$('plsum').textContent='Zielzeit '+fmtT(S.T)+', durchschnittlich '+fmtP(c.p)+' Minuten pro Kilometer, Halbmarathon nach '+fmtT(c.half)+(S.neg?', Negative Split.':'.')},450)}
+  function showErr(msg){clearTimeout(errT);errT=setTimeout(function(){zterr.textContent=msg;zt.setAttribute('aria-invalid','true')},msg?600:0)}
+  function clearErr(){clearTimeout(errT);zterr.textContent='';zt.removeAttribute('aria-invalid')}
+  zs.addEventListener('input',function(){S.T=zs.value*60;clearErr();render('s')});
+  zt.addEventListener('input',function(){var T=parseT(zt.value);
+    if(T===null)return showErr('Bitte als h:mm:ss eingeben, zum Beispiel 4:00:00.');
+    if(T<7200||T>25200)return showErr('Bitte eine Zielzeit zwischen 2:00:00 und 7:00:00 wählen.');
+    clearErr();S.T=T;render('t')});
+  zt.addEventListener('change',function(){var T=parseT(zt.value);
+    if(T===null){zterr.textContent='Bitte als h:mm:ss eingeben, zum Beispiel 4:00:00.';zt.setAttribute('aria-invalid','true')}
+    else if(T<7200||T>25200){zterr.textContent='Bitte eine Zielzeit zwischen 2:00:00 und 7:00:00 wählen.';zt.setAttribute('aria-invalid','true')}
+    else{clearErr();S.T=T;render()}});
+  $('dm').addEventListener('click',function(){S.T=14400;clearErr();render()});
+  [].slice.call(document.querySelectorAll('input[name=sp]')).forEach(function(r){r.addEventListener('change',function(){S.neg=r.value==='neg';render('x')})});
+  var sinfo=$('sinfo');
+  scs.forEach(function(b,i){var f=function(){var r=last&&last.splits[i];if(!r)return;scs.forEach(function(x){x.classList.toggle('sel',x===b)});
+    sinfo.textContent=(i===8?'Ziel (42,195 km)':'Bei '+r.km+' km')+': '+fmtT(r.t)+', Abschnitt mit '+fmtP(r.pace)+' min/km.'};
+    b.addEventListener('mouseenter',f);b.addEventListener('focus',f);b.addEventListener('click',f)});
+  last=calc(S.T,false);render('x');
+
+  /* Türen */
+  var cards=[].slice.call(document.querySelectorAll('a.dcard')),panels=[].slice.call(document.querySelectorAll('.door'));
+  var lt=document.querySelector('.lb.t'),lb=document.querySelector('.lb.b'),wanted='',lastOpen='',vt=null;
+  var ids={reichweite:1,arnold:1,planung:1},order=['reichweite','arnold','planung'];
+  function card(id){return cards.filter(function(c){return c.dataset.door===id})[0]}
+  function box(id){return document.querySelector('#'+id+' .dbox')}
+  function apply(id){document.body.classList.toggle('has-open',!!id);
+    panels.forEach(function(p){p.classList.toggle('open',p.id===id)});
+    cards.forEach(function(c){c.setAttribute('aria-expanded',c.dataset.door===id)});
+    tourSync(id);
+    if(id){var p=document.getElementById(id),els=p.querySelectorAll(sel);els.forEach(function(e){e.classList.remove('on')});void p.offsetHeight;
+      if(io)els.forEach(function(e){io.observe(e)});else els.forEach(function(e){e.classList.add('on')});
+      window.scrollTo(0,0)}
+    else document.getElementById('wahl').scrollIntoView()}
+  function focusAfter(id){var t=id?box(id).querySelector('.t'):card(lastOpen);if(t)t.focus({preventScroll:true})}
+  function bars2(){var ease='cubic-bezier(.16,1,.3,1)';
+    lt.getAnimations().concat(lb.getAnimations()).forEach(function(a){a.cancel()});
+    lt.animate([{transform:'translateY(-101%)'},{transform:'translateY(0)',offset:.4},{transform:'translateY(0)',offset:.55},{transform:'translateY(-101%)'}],{duration:700,easing:ease});
+    lb.animate([{transform:'translateY(101%)'},{transform:'translateY(0)',offset:.4},{transform:'translateY(0)',offset:.55},{transform:'translateY(101%)'}],{duration:700,easing:ease})}
+  function go(id,instant){
+    if(id===wanted)return;
+    if(wanted)lastOpen=wanted;wanted=id;
+    if(vt){try{vt.skipTransition()}catch(e){}}
+    if(instant){apply(id);return}
+    var step=function(){apply(wanted);focusAfter(wanted)};
+    if(reduce){step();return}
+    bars2();
+    if(document.startViewTransition){var done=false,run=function(){if(done)return;done=true;step()};
+      setTimeout(run,1200);/* Notbremse, falls die API nicht rendert */
+      vt=document.startViewTransition(run);vt.finished.catch(function(){})}
+    else setTimeout(step,300)}
+  cards.forEach(function(c){c.setAttribute('role','button');c.setAttribute('aria-expanded','false');
+    c.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','#'+c.dataset.door);go(c.dataset.door)});
+    c.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();c.click()}})});
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','#'+a.dataset.go);go(a.dataset.go)})});
+  [].slice.call(document.querySelectorAll('[data-up]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','#wahl');go('')})});
+  function fromHash(instant){var h=location.hash.slice(1);go(ids[h]?h:'',instant)}
+  window.addEventListener('hashchange',function(){fromHash(false)});window.addEventListener('popstate',function(){fromHash(false)});
+  document.addEventListener('keydown',function(e){
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='Escape'&&wanted){e.preventDefault();history.pushState(null,'','#wahl');go('');return}
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    var t=e.target,tag=t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||t.isContentEditable)return;
+    var d=e.key==='ArrowRight'?1:-1;
+    if(wanted){var n=order[(order.indexOf(wanted)+d+3)%3];e.preventDefault();history.replaceState(null,'','#'+n);go(n)}
+    else if(cards.indexOf(t)>-1){e.preventDefault();cards[(cards.indexOf(t)+d+3)%3].focus()}});
+  fromHash(true);
+})();
+</script>
+</body>
+</html>
