@@ -100,32 +100,66 @@ section{padding:clamp(64px,9.5vw,128px) 0}
 .real h3{font-size:clamp(1.5rem,2.6vw,2.1rem)}
 .real p{max-width:58ch}
 
-/* ad */
-.ad{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:64px;align-items:center}
-.sheet h3{margin-bottom:4px}
-.sheet dl{margin:20px 0 24px;border-top:1.5px solid var(--ink)}
-.sheet dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line);background:linear-gradient(var(--open-soft) 0 0) no-repeat 0 0/0 100%;transition:background-size .5s var(--ease)}
+/* launch */
+.gtm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 64px}
+.gtm .stage{grid-column:2;grid-row:1/4}
+.sheet dl{margin:16px 0 28px;border-top:1.5px solid var(--ink)}
+.sheet dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .sheet dt{color:var(--mut)}.sheet dd{font-weight:550}
-.sheet .on{background-size:100% 100%}
-#say{min-height:3.2em;font-weight:550}
 .link{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;min-height:44px;font-weight:550}
 .link:hover{text-decoration-thickness:2px}
-.poster{background:var(--petrol);color:#fff;border-radius:6px;padding:clamp(24px,3.4vw,44px);overflow:hidden;box-shadow:0 30px 60px -30px rgba(6,33,42,.55)}
-.poster svg{display:block;width:112%;margin:0 -6% 20px}
-.poster .copy{font-family:var(--disp);font-weight:600;font-size:clamp(1.45rem,2.75vw,2.1rem);line-height:1.22;letter-spacing:-.01em}
-.poster .copy button{display:block;width:100%;font:inherit;letter-spacing:inherit;padding:7px 10px;margin-left:-10px;border-radius:8px;transition:background-color .18s,color .18s}
-.poster .copy button:not([disabled]):hover{background:#1b6e81}
-.poster .copy button[disabled]{cursor:default}
-.poster .copy del{color:#a9cad2;text-decoration-thickness:2px;font-weight:450;display:block;font-size:.72em}
-.poster .copy .fixed{background:var(--open);color:var(--ink)}
-.poster .copy .fixed del{color:#5d3a05}
-.poster .copy ins{text-decoration:none;display:block}
-.poster .wheel{transform-box:fill-box;transform-origin:center}
-.poster .copy button:not([disabled]):active{background:#0b4a58}
-.poster .copy .fine{color:#a9cad2}
-.poster .copy.end button{background:none;color:#fff}.poster .copy.end del{display:none}
-.poster .foot{margin-top:20px;font-size:.88rem;color:#cfe1e6}
-.poster :focus-visible{outline-color:var(--open)}
+.pick{border:0;min-width:0;margin-bottom:20px}
+.pick legend{font-weight:600;margin-bottom:8px}
+.pick>div{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sky);border-radius:14px;padding:4px}
+.pick>div::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:11px;background:#fff;box-shadow:0 2px 8px -3px rgba(6,33,42,.35);transition:transform .45s var(--ease)}
+.pick>div:has(label:nth-child(2) :checked)::before{transform:translateX(100%)}
+.pick>div:has(label:nth-child(3) :checked)::before{transform:translateX(200%)}
+.pick label{position:relative;display:block;padding:9px 6px 10px;border-radius:11px;text-align:center;cursor:pointer;font-weight:600;line-height:1.25;-webkit-tap-highlight-color:transparent}
+.pick label:hover{color:var(--petrol)}.pick label:active span{transform:scale(.97)}
+.pick span{display:block;transition:transform .12s}
+.pick small{display:block;font-size:.84rem;font-weight:400;color:var(--mut)}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pick label:has(:focus-visible){outline:3px solid var(--petrol);outline-offset:1px}
+#verdict{margin-top:8px;min-height:9.6em}
+#verdict h3{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#verdict h3 .dia{width:18px;height:23px}
+#verdict p{max-width:54ch}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:650px;background:var(--sky);border-radius:20px;padding:28px clamp(12px,2.6vw,36px)}
+/* one poster, three formats: the frame changes size while the cart stays on stage */
+.piece{--a:var(--petrol);--b:#c4dde3;--c:#fff;--bg:#fff;--fg:var(--ink);display:flex;flex-direction:column;width:100%;height:540px;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:14px;box-shadow:0 30px 60px -30px rgba(6,33,42,.55);transition:width .6s var(--ease),height .6s var(--ease),border-radius .6s var(--ease),background-color .4s}
+.piece[data-ch=vid]{--a:#fff;--b:#8fbdc8;--c:var(--petrol);--bg:var(--petrol);--fg:#fff;width:308px;border-radius:30px}
+.piece[data-ch=age]{width:392px;border-radius:3px}
+.piece svg.art{display:block;width:100%;flex:1 1 0;min-height:0;overflow:visible}
+.top{min-height:52px;padding:16px 22px 0;display:flex;justify-content:space-between;gap:12px;font-size:.92rem;font-weight:550}
+[data-ch=van] .top{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top i{flex:1;height:4px;margin-top:4px;border-radius:2px;background:linear-gradient(#fff 0 0) no-repeat 0 0/38% 100% #5b98a6}
+.txt{padding:4px 26px 26px}
+.big{font-family:var(--disp);font-weight:640;letter-spacing:-.015em;line-height:1.1;font-size:1.65rem;text-wrap:balance}
+[data-ch=vid] .big{font-size:1.75rem}
+.terms{margin-top:8px;font-size:.96rem;text-wrap:wrap}
+.act{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:600}
+[data-ch=van] .act{padding:13px 16px;border-radius:10px;background:var(--mist)}
+[data-ch=van] .act::before{content:"";width:22px;height:22px;flex:none;border:2px solid var(--petrol);border-radius:6px;background:#fff}
+[data-ch=vid] .act{justify-content:center;min-height:44px;border-radius:12px;background:#fff;color:var(--ink)}
+[data-ch=age] .act{font-weight:500;padding-top:14px;border-top:1px dashed #8aa5ad}
+.act b{margin-left:auto}.act i{flex:1;height:1.2em;border-bottom:1.5px solid var(--ink)}
+/* the load tells you how well the choice fits: it stands, leans or falls */
+.art g{transform-box:view-box}
+.body,.tilt{transition:transform .75s cubic-bezier(.34,1.5,.64,1)}
+.body{transform-origin:320px 280px}.tilt{transform-origin:320px 110px}
+.fx{transition:transform .6s cubic-bezier(.2,.6,.4,1)}
+.fy{transition:transform .5s var(--ease)}
+.roll{transform-origin:320px 71px;transition:transform .55s var(--ease)}
+.art .hot{fill:var(--b);transition:fill .4s}
+[data-fit="1"] .body{transform:rotate(-2.5deg)}[data-fit="1"] .tilt{transform:translate(-8px,0) rotate(-9deg)}
+[data-fit="0"] .body{transform:rotate(3.5deg)}
+[data-fit="0"] .fx{transform:translateX(212px)}
+[data-fit="0"] .fy{transform:translateY(231px);transition:transform .55s cubic-bezier(.5,0,.9,.55)}
+[data-fit="0"] .roll{transform:rotate(98deg);transition:transform .6s cubic-bezier(.4,.1,.7,1)}
+[data-fit="0"] .hot,[data-fit="1"] .hot{fill:var(--open)}
+.art [data-w]{display:none}
+[data-who=stu] [data-w=stu],[data-who=fam] [data-w=fam],[data-who=old] [data-w=old]{display:inline}
+.wheel{transform-box:fill-box!important;transform-origin:center}
 
 /* slide */
 .slide{background:#fff;border-radius:4px;padding:clamp(22px,4vw,56px);box-shadow:0 40px 80px -48px rgba(6,33,42,.6);min-height:560px;display:flex;flex-direction:column}
@@ -136,7 +170,7 @@ section{padding:clamp(64px,9.5vw,128px) 0}
 .row.dec{background:var(--open-soft);border-top:0;margin:0 -16px 8px;padding:16px;border-radius:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:.96rem;transition:background-color .18s}
-.opts button:hover{background:var(--petrol)}.opts button:active,.seg button:active,.talk:active{transform:scale(.97)}
+.opts button:hover{background:var(--petrol)}.opts button:active,.seg button:active{transform:scale(.97)}
 .row .link{min-height:32px;margin-left:6px}
 .slide .foot{margin-top:auto;padding-top:28px;color:var(--mut);font-size:.88rem}
 .notes{columns:3;column-gap:20px}
@@ -159,19 +193,11 @@ section{padding:clamp(64px,9.5vw,128px) 0}
 .facts dt{color:var(--mut)}
 .shots{display:grid;grid-template-columns:minmax(0,300fr) minmax(0,236fr);gap:20px;align-items:start}
 .shots img{display:block;width:100%;height:auto}
+.ph video{display:block;width:100%;height:auto}
 .ph{position:relative;border:9px solid #0b1b21;border-radius:48px;overflow:hidden;background:#f2f2f7;container-type:inline-size;box-shadow:0 36px 60px -30px rgba(6,33,42,.5)}
 .side{display:grid;gap:20px;z-index:-1}
 .shots{isolation:isolate}
 .crop{border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #dfe8ea,0 24px 44px -30px rgba(6,33,42,.45)}
-.pill{position:absolute;left:5.2%;top:48.6%;width:27%;height:5.9%;border-radius:10px;background:#f2f2f7;display:grid;place-items:center;font:600 4.1cqi/1 -apple-system,"SF Pro Text",var(--f);color:#6b6b70;box-shadow:inset 0 0 0 1px #c9c9cf;transition:opacity .3s,transform .45s var(--ease)}
-.said .pill{opacity:0;transform:scale(1.25)}
-.talk{margin-top:20px;width:100%;justify-content:center;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;font-weight:600;border-radius:16px;min-height:60px;padding:0 24px 0 16px;white-space:nowrap;transition:background-color .18s}
-.talk:hover{background:var(--petrol)}
-.wave{display:flex;gap:3px;align-items:center;height:28px}
-.wave i{width:4px;height:8px;border-radius:2px;background:var(--open)}
-.talking .wave i{animation:w .45s ease-in-out infinite alternate}
-.wave i:nth-child(2){animation-delay:-.2s!important}.wave i:nth-child(3){animation-delay:-.35s!important}.wave i:nth-child(4){animation-delay:-.1s!important}
-@keyframes w{to{height:26px}}
 
 /* before */
 .bef{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px 64px}
@@ -197,9 +223,14 @@ section{padding:clamp(64px,9.5vw,128px) 0}
 .fine-print{position:relative;background:#041a21;color:#a9c3ca;font-size:.88rem;padding:24px 0 32px}
 .fine-print p{max-width:88ch}
 
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.cr h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15}.cr p{max-width:52ch;margin-top:16px}
+.big{display:flex;flex-wrap:wrap;gap:16px 48px;margin:28px 0 12px}.big b{display:block;font-family:var(--disp);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;color:var(--ink)}.big span{color:var(--mut)}
+.subs{list-style:none;padding:0;margin:20px 0 0}.subs li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0}.subs i{grid-row:2;grid-column:1/-1;height:12px;border-radius:6px;width:var(--v);background:var(--petrol)}.subs b{grid-row:1;grid-column:2}
+@media(max-width:900px){.cr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){
-  .sec-head,.ev,.real,.ad,.arn,.bef,.night .two{grid-template-columns:minmax(0,1fr)}
-  .sec-head{margin-bottom:40px;gap:20px}.ev{gap:44px}.ev>:last-child{order:-1}.ad{gap:40px}.real{margin-top:56px}
+  .sec-head,.ev,.real,.gtm,.arn,.bef,.night .two{grid-template-columns:minmax(0,1fr)}
+  .sec-head{margin-bottom:40px;gap:20px}.ev{gap:44px}.ev>:last-child{order:-1}.gtm{grid-template-rows:none}.gtm .stage{grid-area:auto;order:1;min-height:0;margin-top:4px}#verdict{order:2;margin-top:24px;min-height:11.4em}.real{margin-top:56px}
   .bef h2{position:static}.notes{columns:2}
   .shots{max-width:560px;margin:0 auto}
 }
@@ -215,11 +246,15 @@ section{padding:clamp(64px,9.5vw,128px) 0}
   .side{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   .sheet dl div,.facts div{grid-template-columns:88px 1fr}
   .crowd{margin-bottom:12px}
+  .pick{margin-bottom:14px}.pick label{font-size:.95rem;padding-inline:3px}.pick small{font-size:.8rem}
+  .stage{padding:16px 12px 14px;gap:12px}.piece{height:400px}.piece[data-ch=vid]{width:236px;border-radius:26px}.piece[data-ch=age]{width:270px}
+  .top{min-height:40px;padding:12px 16px 0}[data-ch=van] .top{padding-bottom:10px}.txt{padding:2px 18px 18px}.big,[data-ch=vid] .big{font-size:1.3rem}.terms{font-size:.88rem;margin-top:6px}.act{margin-top:12px;font-size:.94rem}[data-ch=van] .act{padding:10px 12px}
 }
+@media(max-width:430px){.nav li a{padding:0 5px}.nav .w{gap:8px}}
 @media(max-width:380px){.nav .dia{display:none}.nav li a{padding:0 5px}.nav .w{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-property:color,background-color,fill,opacity!important;animation:none!important}}
 </style>
-<noscript><style>#panel,#tag,.seg,#show,.talk,.pill,.trig .set{display:none!important}</style></noscript>
+<noscript><style>#panel,#tag,.seg,.pick,.trig .set{display:none!important}</style></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="d" viewBox="0 0 14 18"><path d="M7 .8Q10.6 4.6 13.3 9 10.6 13.4 7 17.2 3.4 13.4.7 9 3.4 4.6 7 .8Z"/></symbol></svg>
@@ -228,7 +263,7 @@ section{padding:clamp(64px,9.5vw,128px) 0}
   <a class="me" href="#top">Dennis Larrea<span> Orellana</span></a>
   <nav aria-label="Pieces of work"><ul>
     <li><a href="#event" data-n="event"><svg class="dia" aria-hidden="true"><use href="#d"/></svg>Event</a></li>
-    <li><a href="#ad" data-n="ad"><svg class="dia" aria-hidden="true"><use href="#d"/></svg>Ad</a></li>
+    <li><a href="#launch" data-n="launch"><svg class="dia" aria-hidden="true"><use href="#d"/></svg>Launch</a></li>
     <li><a href="#slide" data-n="slide"><svg class="dia" aria-hidden="true"><use href="#d"/></svg>Slide</a></li>
     <li><a href="#arnold" data-n="arnold"><svg class="dia" aria-hidden="true"><use href="#d"/></svg>Arnold</a></li>
   </ul></nav>
@@ -271,40 +306,74 @@ section{padding:clamp(64px,9.5vw,128px) 0}
   </div>
 </div></section>
 
-<section id="ad" class="plain"><div class="w">
+<section id="launch" class="plain"><div class="w">
   <div class="sec-head">
-    <h2>Find the three false claims.</h2>
-    <p class="lead">I use AI tools most days. They sound just as confident when they're wrong. AI wrote this poster for a made-up bike insurance. Compare it with the product sheet.</p>
+    <h2>One product, nine ways to launch it.</h2>
+    <p class="lead">Your team brings insurance products to market, so I tried it with a made-up one for moving house. Pick who it's for and where they hear about it. Not every combination works, and I say why.</p>
   </div>
-  <div class="ad">
+  <div class="gtm">
     <div class="sheet">
-      <h3>Product sheet: bike cover</h3>
+      <h3>Product sheet: moving cover</h3>
       <p class="made">Invented product, invented terms</p>
-      <dl id="sheet">
-        <div data-k="theft"><dt>Theft</dt><dd>Pays up to the purchase price</dd></div>
-        <div data-k="lock"><dt>Condition</dt><dd>The bike was locked</dd></div>
-        <div data-k="parts"><dt>Parts</dt><dd>Stolen parts, up to €500</dd></div>
-        <div data-k="where"><dt>Where</dt><dd>Germany and Austria</dd></div>
-        <div data-k="term"><dt>Contract</dt><dd>Can be cancelled every month</dd></div>
-        <div data-k="new"><dt>Launch</dt><dd>This spring, no customers yet</dd></div>
+      <dl>
+        <div><dt>Covers</dt><dd>Things that break during the move, up to €3,000</dd></div>
+        <div><dt>Price</dt><dd>€19, paid once</dd></div>
+        <div><dt>Excluded</dt><dd>Cash and jewellery</dd></div>
+        <div><dt>Contract</dt><dd>Ends by itself after seven days</dd></div>
       </dl>
-      <p id="say" role="status">Press a line on the poster to check it.</p>
-      <button class="link" id="show">Show me all three</button>
     </div>
-    <div class="poster">
-      <svg id="bike" viewBox="0 0 640 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <defs><radialGradient id="cu" cx=".45" cy=".35" r=".75"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d8df"/></radialGradient></defs>
-        <g class="wheel"><circle cx="150" cy="196" r="88" stroke="#cfe3e8" stroke-width="7"/><path d="M150 108v176M62 196h176M88 134l124 124M212 134l-124 124" stroke="#3f8595" stroke-width="2"/></g>
-        <g class="wheel"><circle cx="490" cy="196" r="88" stroke="#cfe3e8" stroke-width="7"/><path d="M490 108v176M402 196h176M428 134l124 124M552 134l-124 124" stroke="#3f8595" stroke-width="2"/></g>
-        <path d="M252 92Q352 74 440 88 402 150 306 200 268 150 252 92Z" fill="url(#cu)"/>
-        <g stroke="#fff" stroke-width="10"><path d="M252 92 306 200 440 88M252 92Q352 74 440 88M306 200H150L252 92M440 88l50 108M440 88l-14-38h40"/><path d="M252 92l-12-32M208 58h62" stroke-width="12"/></g>
-        <circle cx="306" cy="200" r="20" fill="#f7a823"/><path d="M306 200l26 34h22" stroke="#f7a823" stroke-width="8"/>
-      </svg>
-      <div class="copy" id="copy"><!--pre:copy--><button data-k="theft" class="">Bike stolen? You get back up to what you paid.</button><button data-k="lock" class="">Even if you forgot to lock it.</button><button data-k="parts" class="">Stolen parts? Up to €500.</button><button data-k="where" class="">Wherever you ride in Europe.</button><button data-k="new" class="">Trusted by 10,000 riders.</button><button data-k="term" class="">Cancel any month.</button><!--/pre--></div>
-      <p class="foot" id="pfoot">AI draft, not checked yet</p>
+    <div id="picks">
+      <fieldset class="pick"><legend>Who is it for?</legend><div><label><input type="radio" autocomplete="off" name="who" value="stu" checked><span>Students<small>first shared flat</small></span></label><label><input type="radio" autocomplete="off" name="who" value="fam"><span>Families<small>movers booked</small></span></label><label><input type="radio" autocomplete="off" name="who" value="old"><span>Over 60s<small>smaller home</small></span></label></div></fieldset>
+      <fieldset class="pick"><legend>Where do they hear about it?</legend><div><label><input type="radio" autocomplete="off" name="ch" value="van"><span>Van rental<small>at checkout</small></span></label><label><input type="radio" autocomplete="off" name="ch" value="vid"><span>Social video<small>ten seconds</small></span></label><label><input type="radio" autocomplete="off" name="ch" value="age" checked><span>Agent<small>in person</small></span></label></div></fieldset>
+    </div>
+    <div id="verdict" role="status"><!--pre:verdict--><h3><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><span>Students through an agent: poor fit</span></h3><p>The advice would be good, but an agent’s time costs more than a €19 cover brings in. And hardly anyone books an appointment to move one room.</p><!--/pre--></div>
+    <div class="stage">
+      <div class="piece" id="piece" role="img" data-who="stu" data-ch="age" data-fit="0" aria-label="Poster: First flat? Let’s sit down and talk it through. €19 for one move, up to €3,000.">
+        <div class="top" id="ptop"><span>Moving soon?</span></div>
+        <svg class="art" viewBox="60 14 560 336" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 341h520" stroke="var(--b)" stroke-width="3"/>
+          <g id="cart">
+            <g class="body">
+              <g class="it" data-w="stu"><rect x="222" y="190" width="196" height="89" rx="6" fill="var(--b)"/><path d="M222 218h196M320 190v28" stroke="var(--a)" stroke-width="5"/></g>
+              <g class="it" data-w="stu"><rect x="258" y="112" width="124" height="77" rx="9" fill="var(--a)"/><circle cx="296" cy="150" r="22" fill="var(--b)"/><circle cx="296" cy="150" r="8" fill="var(--a)"/><circle cx="350" cy="150" r="13" fill="var(--b)"/></g>
+              <g class="it" data-w="fam"><rect x="214" y="186" width="212" height="93" rx="6" fill="var(--b)"/><path d="M214 214h212M320 186v28" stroke="var(--a)" stroke-width="5"/></g>
+              <g class="it" data-w="fam"><rect x="250" y="112" width="140" height="73" rx="8" fill="var(--a)"/><path d="M250 148h140" stroke="var(--b)" stroke-width="4"/><path d="M308 130h24M308 167h24" stroke="var(--b)" stroke-width="6"/></g>
+              <g class="it" data-w="old"><rect x="212" y="186" width="216" height="93" rx="8" fill="var(--a)"/><path d="M320 186v93M212 232h216" stroke="var(--b)" stroke-width="4"/><path d="M258 209h22M360 209h22M258 256h22M360 256h22" stroke="var(--b)" stroke-width="6"/></g>
+              <g class="it" data-w="old"><rect x="246" y="112" width="148" height="73" rx="14" fill="var(--b)"/><circle cx="356" cy="148" r="19" fill="var(--a)"/><path d="M356 148l8-10" stroke="var(--b)" stroke-width="4"/><path d="M266 134h54M266 148h54M266 162h54" stroke="var(--a)" stroke-width="5"/></g>
+            </g>
+            <g class="fx"><g class="fy"><g class="tilt"><g class="roll">
+              <g class="it" data-w="stu"><path class="hot" d="M294 72h52l-7 38h-38z"/><path d="M320 72V44M320 58Q300 56 294 36 316 36 320 58M320 50Q340 46 348 26 324 26 320 50" stroke="var(--a)" stroke-width="5" fill="var(--a)" fill-opacity=".35"/></g>
+              <g class="it" data-w="fam"><g class="hot"><circle cx="301" cy="38" r="10"/><circle cx="339" cy="38" r="10"/><circle cx="320" cy="52" r="24"/><ellipse cx="320" cy="90" rx="25" ry="21"/></g><path d="M311 48v1M329 48v1" stroke="var(--ink)" stroke-width="6"/><path d="M314 61q6 5 12 0" stroke="var(--ink)" stroke-width="3"/></g>
+              <g class="it" data-w="old"><path class="hot" d="M284 110V68a36 36 0 0 1 72 0v42z"/><circle cx="320" cy="70" r="22" fill="#fff"/><path d="M320 57v13l9 6" stroke="var(--ink)" stroke-width="4"/></g>
+            </g></g></g></g>
+            <path d="M206 286H452M206 286 176 128q-3-14-18-14" stroke="var(--a)" stroke-width="10"/>
+            <g class="wheel"><circle cx="244" cy="316" r="22" fill="var(--bg)" stroke="var(--a)" stroke-width="6"/><path d="M244 298v36M226 316h36" stroke="var(--a)" stroke-width="3"/></g><g class="wheel"><circle cx="404" cy="316" r="22" fill="var(--bg)" stroke="var(--a)" stroke-width="6"/><path d="M404 298v36M386 316h36" stroke="var(--a)" stroke-width="3"/></g>
+          </g>
+        </svg>
+        <div class="txt"><p class="big" id="pbig">First flat? Let’s sit down and talk it through.</p><p class="terms">€19 for one move, up to €3,000</p><div class="act" id="pact">Appointment<i></i></div></div>
+      </div>
+      <p class="made" id="pcap">Mock-up of a leaflet the agent hands over</p>
     </div>
   </div>
-  <p class="made" style="margin-top:28px">A scripted example. No AI is running on this page.</p>
+  <p class="made" style="margin-top:28px">The posters are made up too. The verdicts are reasoning, not test results.</p>
+  <div class="real">
+    <h3>Where I'm careful with AI</h3>
+    <p>I use AI tools most days. They sound just as confident when they're wrong, so I look for what speaks against an idea before I pass it on.</p>
+  </div>
+</div></section>
+
+<section class="mist" aria-labelledby="crh"><div class="w cr">
+  <div>
+    <h2 id="crh">Before all this, I made content.</h2>
+    <p>From 2022 to 2024 I streamed on Twitch and helped YouTube creators plan their streams and uploads. I know a brand deal from both sides.</p>
+    <div class="big"><div><b>5,500+</b><span>followers on my own Twitch channel</span></div><div><b>2,000+</b><span>live viewers at the peak</span></div></div>
+    <p>HOLY sponsored me and I ran the partnership myself. For the streetwear brand Devour I gave creative input on Twitch marketing.</p>
+  </div>
+  <div>
+    <h3>Channels I helped with</h3>
+    <ul class="subs"><li style="--v:100%"><span>Ryley</span><i></i><b>930,000</b></li><li style="--v:52%"><span>Mohamed Light</span><i></i><b>480,000</b></li><li style="--v:28%"><span>mortenroyale ENG</span><i></i><b>260,000</b></li><li style="--v:25%"><span>Daniel Slump</span><i></i><b>230,000</b></li><li style="--v:20%"><span>mortenroyale</span><i></i><b>185,000</b></li></ul>
+    <p class="made">YouTube subscribers, approximate. These are the creators’ numbers, not mine.</p>
+  </div>
 </div></section>
 
 <section id="slide" class="sky"><div class="w">
@@ -312,7 +381,7 @@ section{padding:clamp(64px,9.5vw,128px) 0}
     <h2>One slide, and only what you have to decide</h2>
     <p class="lead">It picks up what you changed above. Make a decision and the headline changes too.</p>
   </div>
-  <div class="slide" id="board"><!--pre:board--><h3>One decision needed: the team video. The rest is moving.</h3><div class="row dec" data-it="video"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><span><b>Team video</b><br>€4,500 offer needs a sign-off</span><span class="opts"><button data-id="video" data-o="ok">Approve €4,500</button><button data-id="video" data-o="cap">Cap it at €3,000</button></span><span class="own">You</span></div><div class="row done" data-it="bike"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><b>Bike cover ad</b><span>AI draft is in, claims not checked yet</span><span class="own">Me</span></div><div class="row done" data-it="surv"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><b>Team survey</b><span>Closed, I summarise the results by Friday</span><span class="own">Me</span></div><div class="row done" data-it="onb"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><b>Onboarding page</b><span>Goes live this week</span><span class="own">Alex</span></div><p class="foot">Weekly update for the practice leadership. Yellow needs a decision, blue has an owner.</p><!--/pre--></div>
+  <div class="slide" id="board"><!--pre:board--><h3>One decision needed: the team video. The rest is moving.</h3><div class="row dec" data-it="video"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><span><b>Team video</b><br>€4,500 offer needs a sign-off</span><span class="opts"><button data-id="video" data-o="ok">Approve €4,500</button><button data-id="video" data-o="cap">Cap it at €3,000</button></span><span class="own">You</span></div><div class="row done" data-it="launch"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><b>Moving cover launch</b><span>Students through an agent doesn’t pay off, choosing again</span><span class="own">Me</span></div><div class="row done" data-it="surv"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><b>Team survey</b><span>Closed, I summarise the results by Friday</span><span class="own">Me</span></div><div class="row done" data-it="onb"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><b>Onboarding page</b><span>Goes live this week</span><span class="own">Alex</span></div><p class="foot">Weekly update for the practice leadership. Yellow needs a decision, blue has an owner.</p><!--/pre--></div>
   <div class="bar">
     <div class="seg" id="seg"><button data-v="slide" aria-pressed="true">The slide</button><button data-v="notes" aria-pressed="false">The notes</button></div>
     <p class="made">Projects, names and amounts are made up.</p>
@@ -338,15 +407,14 @@ section{padding:clamp(64px,9.5vw,128px) 0}
     <div>
       <div class="shots" id="shots">
         <div>
-          <div class="ph"><img src="assets/arnold_train.jpg" width="732" height="1640" loading="lazy" alt="Arnold during a workout: lat pulldown, first set 60 kilos times 10, rest timer running"><span class="pill" aria-hidden="true">Satz 1</span></div>
-          <button class="talk" id="talk"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="talkt">Say “60 times 10”</span></button>
+          <div class="ph"><video id="vid" src="assets/arnold.mp4" poster="assets/arnold_poster.jpg" width="1080" height="1920" muted playsinline controls preload="none" aria-label="Arnold product video, German, sample data: say a set and it is logged, the rest timer starts, a busy machine gets a replacement, progress is shown"></video></div>
         </div>
         <div class="side">
           <div class="crop"><img src="assets/arnold_body.jpg" width="651" height="1070" loading="lazy" alt="Body map in Arnold showing which muscles were trained this week"></div>
           <div class="crop"><img src="assets/arnold_today.jpg" width="651" height="928" loading="lazy" alt="Today's workout in Arnold: back muscles highlighted, six exercises, about 54 minutes"></div>
         </div>
       </div>
-      <p class="made" id="talks" role="status" style="text-align:center;margin-top:20px">The idea: say the set and it's logged. A scripted demo, no microphone. Screens in German, sample data.</p>
+      <p class="made" style="text-align:center;margin-top:20px">Product video, 21 seconds, no sound, in German with sample data. You say the set, it gets logged and the rest timer starts. Machine taken? It suggests what to do instead.</p>
     </div>
   </div>
 </div></section>
@@ -356,7 +424,6 @@ section{padding:clamp(64px,9.5vw,128px) 0}
   <dl>
     <div><dt>Day-to-day business</dt><dd>Munich Airport: up to 50 colleagues a day, around 100 onboarded.</dd></div>
     <div><dt>Customers and new ideas</dt><dd>Apple: I helped shape a pilot for interactive product demos.</dd></div>
-    <div><dt>Marketing and content</dt><dd>Twitch with 5,500+ followers and a brand sponsorship I ran myself.</dd></div>
   </dl>
 </div></section>
 
@@ -370,7 +437,7 @@ section{padding:clamp(64px,9.5vw,128px) 0}
         <a href="https://www.linkedin.com/in/dennislarrea" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <ul class="track" id="track"><!--pre:track--><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#event">The event</a></b> <span>nothing has gone wrong yet</span></div></li><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#ad">The ad</a></b> <span>three false promises still on the poster</span></div></li><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#slide">The slide</a></b> <span>1 decision waiting for you</span></div></li><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#arnold">Arnold</a></b> <span>nobody has said “60 times 10” yet</span></div></li><li class="last"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b>Meeting you</b><br><span>I could start on 1 April 2027, 20 hours a week, for 12 months.</span></div></li><!--/pre--></ul>
+    <ul class="track" id="track"><!--pre:track--><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#event">The event</a></b> <span>nothing has gone wrong yet</span></div></li><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#launch">The launch</a></b> <span>students through an agent is still a poor fit</span></div></li><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#slide">The slide</a></b> <span>1 decision waiting for you</span></div></li><li class=""><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b><a href="#arnold">Arnold</a></b> <span>nobody has said “60 times 10” yet</span></div></li><li class="last"><svg class="dia" aria-hidden="true"><use href="#d"></use></svg><div><b>Meeting you</b><br><span>I could start on 1 April 2027, 20 hours a week, for 12 months.</span></div></li><!--/pre--></ul>
   </div>
   <canvas aria-hidden="true"></canvas>
 </div>
@@ -404,7 +471,7 @@ function flip(box,update){
 }
 const DIA='<svg class="dia" aria-hidden="true"><use href="#d"/></svg>';
 /* One state for the whole page: every station reads and writes this. */
-const S={late:false,more:false,gone:false,tried:false,found:new Set(),room:null,talk:null,video:null,said:false,view:'slide'};
+const S={late:false,more:false,gone:false,tried:false,who:'stu',ch:'age',room:null,talk:null,video:null,watched:false,view:'slide'};
 
 /* ---------- event ---------- */
 const PLAN=[['Arrival, coffee',30],['Opening',30],['Team updates',60],['Buffer',15,'buf'],['Workshops, round one',75,'flex'],['Lunch',60,'fix'],['Project showcase',75,'show'],['Buffer',15,'buf'],['Workshops, round two',75],['Wrap-up',30]];
@@ -449,39 +516,43 @@ function drawEvent(){
   TRIG.forEach(([k,,f])=>{const b=$(`#trig [data-k=${k}]`),r=$('#re-'+k);b.setAttribute('aria-pressed',S[k]);b.lastChild.textContent=S[k]?'Undo':'Try it';r.parentNode.classList.toggle('on',S[k]);if(S[k])r.textContent=f()});
 }
 
-/* ---------- ad ---------- */
-const LINES=[
-  ['theft','Bike stolen? You get back up to what you paid.'],
-  ['lock','Even if you forgot to lock it.','As long as it was locked.','The sheet only covers a locked bike.'],
-  ['parts','Stolen parts? Up to €500.'],
-  ['where','Wherever you ride in Europe.','All over Germany and Austria.','The sheet says Germany and Austria, not Europe.'],
-  ['new','Trusted by 10,000 riders.','New this spring.','It hasn’t launched yet, so nobody can have trusted it.'],
-  ['term','Cancel any month.']
-];
-const BAD=LINES.filter(l=>l[2]).map(l=>l[0]),fine=new Set();
-let clean=false,adT;
-function drawAd(){
-  const all=S.found.size===BAD.length;
-  $('#copy').className='copy'+(clean?' end':'');
-  $('#copy').innerHTML=LINES.map(([k,t,fix])=>{const f=S.found.has(k);return `<button data-k="${k}" class="${f?'fixed':fine.has(k)?'fine':''}" ${all?'disabled':f?'aria-disabled="true"':''}>${f?`<del>${t}</del><ins>${fix}</ins>`:t}</button>`}).join('');
-  $('#pfoot').textContent=all?'Checked line by line against the sheet':S.found.size?`${S.found.size} of 3 found`:'AI draft, not checked yet';
-  $('#show').textContent=all?'Put the AI draft back':'Show me all three';
+/* ---------- launch ---------- */
+const WHO={stu:'Students',fam:'Families',old:'Over 60s'};
+/* channel: how it reads in a sentence, top line, call to action, caption */
+const CH={
+  van:['at the van rental','<span>Your van, Saturday</span><span>€89</span>','Add moving cover<b>€19</b>','Mock-up of the checkout. The box starts empty.'],
+  vid:['by social video','<i></i><span>Ad</span>','See what it covers','Mock-up of a video ad'],
+  age:['through an agent','<span>Moving soon?</span>','Appointment<i></i>','Mock-up of a leaflet the agent hands over']
+};
+const FIT=['Poor fit','Works, with a catch','Good fit'];
+/* fit, poster line, my reasoning, line on the slide */
+const PLANS={
+  stu_van:[2,'Add cover for your things. Just for this move.','They rent the van themselves, so the offer comes up while the move is on their mind. The downside is that people rarely compare at a checkout. The price and the limit have to sit right next to the box.','Students at the van rental, testing if people notice the limit'],
+  stu_vid:[1,'Your speaker. Fourth floor. No lift.','Video reaches students, but most of them aren’t moving this month. At €19 a sale there’s little room to pay for viewers who don’t need it. I’d only run it around the start of term.','Students by video, small budget around the start of term'],
+  stu_age:[0,'First flat? Let’s sit down and talk it through.','The advice would be good, but an agent’s time costs more than a €19 cover brings in. And hardly anyone books an appointment to move one room.','Students through an agent doesn’t pay off, choosing again'],
+  fam_van:[0,'The whole home in one van? Add cover.','These families have booked movers, so they never see the van rental page. A better poster wouldn’t change that. I’d ask the moving companies instead.','Families don’t pass the van rental, choosing again'],
+  fam_vid:[1,'The box says “fragile”. The stairs don’t care.','It gets attention, but with movers booked the first question is what they already pay for if something breaks. Ten seconds can’t answer that. The video needs a page behind it that does.','Families by video, needs a page about what movers pay for'],
+  fam_age:[2,'New home? Check your cover once, all of it.','A new home is a reason to look at the family’s other insurance anyway, and moving cover fits into that talk. On its own, €19 wouldn’t justify the appointment.','Families through an agent, as part of a wider check'],
+  old_van:[1,'Whose things are in the van? Cover them too.','Sometimes the children rent the van and the things in it belong to their parents. It can work, but the page has to ask whose things are covered before anyone pays.','Over 60s at the van rental, checking whose things are covered'],
+  old_vid:[0,'Forty years of things. One day to move them.','Age isn’t the problem, people over 60 watch videos too. But few of them are about to move, and I can’t tell which. Some of their things can’t be replaced, and a short clip is a bad place to explain that.','Over 60s by video is hard to aim, choosing again'],
+  old_age:[2,'What must not break? Let’s start with that.','An agent can say honestly what €3,000 replaces and what it can’t. That takes time and reaches few people, so I’d start with customers who already have an agent.','Over 60s through an agent, starting with existing customers']
+};
+const plan=()=>PLANS[S.who+'_'+S.ch],planName=()=>WHO[S.who]+' '+CH[S.ch][0];
+function drawLaunch(){
+  const [fit,line,why]=plan(),c=CH[S.ch],p=$('#piece');
+  Object.assign(p.dataset,{who:S.who,ch:S.ch,fit});p.setAttribute('aria-label',`Poster: ${line} €19 for one move, up to €3,000.`);
+  $('#ptop').innerHTML=c[1];$('#pbig').textContent=line;$('#pact').innerHTML=c[2];$('#pcap').textContent=c[3];
+  $('#verdict').innerHTML=`<h3><svg class="dia${fit?' ok':''}" aria-hidden="true"><use href="#d"/></svg><span>${planName()}: ${FIT[fit].toLowerCase()}</span></h3><p>${why}</p>`;
 }
-const lit=k=>$$('#sheet div').forEach(d=>d.classList.toggle('on',d.dataset.k===k));
-const correct=(k,delay=0)=>{const b=$(`#copy [data-k=${k}]`);mo(b,[{backgroundColor:'rgba(247,168,35,0)',color:'#fff'},{backgroundColor:'#f7a823',color:'#0c2a34'}],400,delay);mo(b.querySelector('ins'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],600,delay+150)};
-/* rides in with rolling wheels: 88 is the wheel radius, so distance and turn match */
-function ride(from){const d=from/88*180/Math.PI;return[mo($('#bike'),[{transform:`translateX(${from/6.4}%)`},{transform:'none'}],1300),...$$('.wheel').map(w=>mo(w,[{transform:`rotate(${d}deg)`},{transform:'none'}],1300))]}
-/* all three found: show the corrections for a moment, then the finished poster */
-function finish(){clearTimeout(adT);adT=setTimeout(()=>{const tops=$$('#copy button').map(b=>b.getBoundingClientRect().top);clean=true;drawAd();
-  $$('#copy button').forEach((b,i)=>mo(b,[{transform:`translateY(${tops[i]-b.getBoundingClientRect().top}px)`},{transform:'none'}],600));ride(-560)},RM.matches?0:1300)}
-$('#copy').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||S.found.has(b.dataset.k))return;const l=LINES.find(x=>x[0]===b.dataset.k);lit(l[0]);
-  if(l[2]){S.found.add(l[0]);$('#say').textContent=l[3]+(S.found.size===3?' That was the last one. The poster can go to sign-off.':'')}
-  else{fine.add(l[0]);$('#say').textContent='This line is fine. It matches the sheet.'}
-  drawAd();render();if(l[2])correct(l[0]);mo($('#say'),[{opacity:0},{opacity:1}],300);
-  if(S.found.size===3){$('#show').focus({preventScroll:true});finish()}else $(`#copy [data-k=${l[0]}]`).focus({preventScroll:true})};
-$('#show').onclick=()=>{clearTimeout(adT);clean=false;lit('');
-  if(S.found.size===3){S.found.clear();fine.clear();$('#say').textContent='Press a line on the poster to check it.';drawAd();render();mo($('#copy'),[{opacity:.2},{opacity:1}],400)}
-  else{const todo=BAD.filter(k=>!S.found.has(k));todo.forEach(k=>S.found.add(k));$('#say').textContent='The lock, the countries and the 10,000 riders. None of that matches the sheet.';drawAd();render();todo.forEach((k,i)=>correct(k,i*180));finish()}};
+/* the cart rolls in: 22 is the wheel radius, so distance and turn match */
+const ride=from=>[mo($('#cart'),[{transform:`translateX(${from}px)`},{transform:'none'}],1300),...$$('.wheel').map(w=>mo(w,[{transform:`rotate(${from/22*180/Math.PI}deg)`},{transform:'none'}],1300))];
+const load=()=>$$(`#cart .it[data-w=${S.who}]`).map((e,i)=>mo(e,[{translate:'0 -90px',opacity:0},{opacity:1,offset:.4},{translate:'0 0',opacity:1}],520,i*90));
+$('#picks').onchange=e=>{const was=plan()[0];S[e.target.name]=e.target.value;drawLaunch();drawSlide();drawTrack();
+  if(e.target.name==='who')load();else ['#ptop','#pact'].forEach(q=>mo($(q),[{opacity:0},{opacity:1}],450,160));
+  mo($('#pbig'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],450,120);
+  mo($('#verdict'),[{opacity:0},{opacity:1}],350);
+  if(plan()[0]!==was)mo($('#verdict .dia'),[{transform:'scale(1.9)'},{transform:'none'}],600);
+  if(plan()[0]===2)ride(-70)};
 
 /* ---------- slide ---------- */
 const N=['No','One','Two','Three'];
@@ -492,8 +563,7 @@ function items(){
     opts:[['big','Bigger room, +€400'],['cap','Stop at 70']],res:{big:'Bigger room. I confirm it with the venue.',cap:'We stop at 70. I write to the last two.'}});
   if(S.gone)a.push({id:'talk',t:'Event showcase',d:'The speaker cancelled',short:'the event showcase',note:['Voicemail, my notes','speaker is out. Kim could maybe do it?'],
     opts:[['kim','Kim steps in'],['questions','Open questions instead']],res:{kim:'Kim presents. She gets the slides today.',questions:'45 minutes of open questions.'}});
-  const n=S.found.size;
-  const m=[{id:'bike',t:'Bike cover ad',s:n===3?'Checked against the product sheet':n?`${n} wrong ${n>1?'claims':'claim'} fixed, still checking`:'AI draft is in, claims not checked yet',o:'Me',ok:n===3,note:['Product team','Ad draft attached. Looks great, can we send it?']},
+  const m=[{id:'launch',t:'Moving cover launch',s:plan()[3],o:'Me',note:['Product team','Moving cover is ready. Can we just put it everywhere?']},
     {id:'surv',t:'Team survey',s:'Closed, I summarise the results by Friday',o:'Me',note:['Meeting','Survey is closed. Has anyone looked at it?']},
     {id:'onb',t:'Onboarding page',s:'Goes live this week',o:'Alex',note:['Alex, in the kitchen','Onboarding page is basically done']}];
   if(S.late)m.push({id:'run',t:'Event schedule',s:'Opening is longer, lunch still at 12:30',o:'Me',ok:true,note:['Planning call','We need 25 more minutes for the opening, sorry']});
@@ -521,18 +591,17 @@ $('#board').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==S.view)flip($('#board'),()=>{S.view=b.dataset.v;render()})};
 
 /* ---------- arnold ---------- */
-let tt=[];
-$('#talk').onclick=()=>{tt.forEach(clearTimeout);const s=$('#shots'),t=$('#talkt'),q=RM.matches?0:1;s.classList.remove('said');s.classList.add('talking');t.textContent='60';
-  tt=[setTimeout(()=>t.textContent='60 times',350*q),setTimeout(()=>t.textContent='60 times 10',700*q),
-    setTimeout(()=>{s.classList.remove('talking');s.classList.add('said');t.textContent='Logged. Say it again';S.said=true;render()},1300*q)]};
+const vid=$('#vid');
+vid.onplay=()=>{if(!S.watched){S.watched=true;render()}};
+if(!RM.matches)new IntersectionObserver(([e])=>{e.isIntersecting?(vid.ended||vid.play().catch(()=>{})):vid.pause()},{threshold:.5}).observe(vid);
 
 /* ---------- list at the end ---------- */
 function status(){
-  const open=items().dec.filter(d=>!S[d.id]).length,p=[S.late,S.more,S.gone].filter(Boolean).length,n=S.found.size;
+  const open=items().dec.filter(d=>!S[d.id]).length,p=[S.late,S.more,S.gone].filter(Boolean).length,name=planName(),fit=plan()[0];
   return {event:[S.tried,'The event',S.tried?(p?`${p} ${p>1?'problems':'problem'} thrown in, lunch still at 12:30`:'tried, and back to the original plan'):'nothing has gone wrong yet'],
-    ad:[n===3,'The ad',n===3?'all three false promises are gone':n?`${3-n} still on the poster`:'three false promises still on the poster'],
+    launch:[fit>0,'The launch',name[0].toLowerCase()+name.slice(1)+(fit?fit>1?', a good fit':', with a catch':' is still a poor fit')],
     slide:[!open,'The slide',open?`${open} ${open>1?'decisions':'decision'} waiting for you`:'every decision is made'],
-    arnold:[S.said,'Arnold',S.said?'first set logged':'nobody has said “60 times 10” yet']};
+    arnold:[S.watched,'Arnold',S.watched?'you saw it log a set':'the video hasn’t played yet']};
 }
 /* the closing façade settles panel by panel, but only once you get there */
 let night,nightState=[1,1,1,1,1],nightStep=0;
@@ -623,14 +692,16 @@ night=Facade(nc,{pal:DUSK,dist:2.35,lift:-.02,count:46,
   zoom:()=>Math.max(innerWidth*1.25,820),x:()=>innerWidth*.5,y:()=>nc.clientHeight*.72,
   opens:[1,1,1,1,1],at:(W,H)=>[[W*.14,H*.62],[W*.32,H*.4],[W*.5,H*.66],[W*.68,H*.36],[W*.86,H*.62]]});
 
+scene($('.subs'),()=>$$('.subs i').map((e,i)=>mo(e,[{width:'0'},{width:e.parentNode.style.getPropertyValue('--v')}],900,i*90)));
+
 function render(){drawEvent();drawSlide();drawTrack()}
-drawAd();render();
+drawLaunch();render();
 
 /* ---------- entrances: one per scene, each shows what the scene is about ---------- */
 mo($('#tag'),[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],500,1700);
 if(!RM.matches)setTimeout(()=>{if(!settled)day.ripple(0)},2300);
 scene($('#day'),()=>$$('#day .bl').map((e,i)=>mo(e,[{clipPath:'inset(0 100% 0 0 round 8px)'},{clipPath:'inset(0 0 0 0 round 8px)'}],650,i*55)));
-scene($('#bike'),()=>ride(-560));
+scene($('.art'),()=>ride(-560),'-35%');
 scene($('.cut'),()=>$$('.cut s').map((e,i)=>mo(e,[{backgroundSize:'0 .07em'},{backgroundSize:'100% .07em'}],700,350+i*300)),'-30%');
 scene($('.side'),()=>$$('.crop').map((e,i)=>mo(e,[{transform:'translateX(-55%) scale(.94)'},{transform:'none'}],900,150+i*110)));
 seen(nc,()=>{const next=()=>{nightStep++;settleNight();if(nightStep<5)setTimeout(next,RM.matches?0:260)};night.ripple(4);setTimeout(next,RM.matches?0:500)});
